@@ -10,38 +10,46 @@
 
   <style>
     :root {
-      --bg-cream: #FFFDF9;
-      --cream-soft: #FAF3E8;
-      --accent-soft: #FFD6E5;
-      --accent-main: #FF8FB7;
-      --accent-dark: #E0578A;
-      --accent-tint-bg: #FFF7FA;
-      --accent-shadow: rgba(224, 87, 138, 0.12);
-      --accent-glow: rgba(255, 143, 183, 0.16);
-      --accent-shadow-btn: rgba(224, 87, 138, 0.24);
+      --bg-cream: #FFF7FA;
+      --cream-soft: #FFEAF2;
+      --hero-bg-1: #2A1220;
+      --hero-bg-2: #4A1B35;
+      --hero-text: #FFFFFF;
+      --hero-sub: #F8D7E5;
+      --accent-soft: #FFD1E3;
+      --accent-main: #FF6FA5;
+      --accent-dark: #D93E7A;
+      --accent-tint-bg: #FFF0F6;
+      --accent-shadow: rgba(217, 62, 122, 0.14);
+      --accent-glow: rgba(255, 111, 165, 0.2);
+      --accent-shadow-btn: rgba(217, 62, 122, 0.28);
       --matcha-light: #E4F2E1;
-      --matcha-main: #88B884;
-      --matcha-dark: #4E7A4B;
+      --matcha-main: #7FB37B;
+      --matcha-dark: #457342;
       --white: #FFFFFF;
-      --text-dark: #2B1D24;
-      --text-muted: #68535D;
+      --text-dark: #2B1822;
+      --text-muted: #6E4E5E;
     }
 
     body.theme-cowo {
-      --bg-cream: #FFFDF8;
-      --cream-soft: #F6F1E7;
-      --accent-soft: #DBEAFE;
-      --accent-main: #3B82F6;
-      --accent-dark: #1D4ED8;
-      --accent-tint-bg: #F3F8FF;
-      --accent-shadow: rgba(29, 78, 216, 0.12);
-      --accent-glow: rgba(59, 130, 246, 0.16);
-      --accent-shadow-btn: rgba(29, 78, 216, 0.24);
+      --bg-cream: #F3F8FF;
+      --cream-soft: #E3EEFF;
+      --hero-bg-1: #0B172A;
+      --hero-bg-2: #12284C;
+      --hero-text: #FFFFFF;
+      --hero-sub: #C8DDFC;
+      --accent-soft: #C9DFFF;
+      --accent-main: #2F7CF6;
+      --accent-dark: #1D56C2;
+      --accent-tint-bg: #EDF5FF;
+      --accent-shadow: rgba(29, 86, 194, 0.14);
+      --accent-glow: rgba(47, 124, 246, 0.2);
+      --accent-shadow-btn: rgba(29, 86, 194, 0.28);
       --matcha-light: #E0F2FE;
       --matcha-main: #0284C7;
       --matcha-dark: #0369A1;
-      --text-dark: #2B3A4A;
-      --text-muted: #5C6F82;
+      --text-dark: #172538;
+      --text-muted: #516680;
     }
 
     * {
@@ -52,7 +60,7 @@
 
     body {
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: linear-gradient(180deg, var(--accent-soft) 0%, var(--bg-cream) 22%, var(--cream-soft) 100%);
+      background: linear-gradient(180deg, var(--accent-soft) 0%, var(--bg-cream) 28%, var(--cream-soft) 100%);
       color: var(--text-dark);
       min-height: 100vh;
       overflow-x: hidden;
@@ -69,17 +77,50 @@
 
     .mono-label, .hero-tag, .bab-tag, .brand-pill {
       font-family: 'JetBrains Mono', monospace;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.04em;
     }
 
+    /* Halaman Login Awal */
+    .login-gate {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      background: radial-gradient(circle at top, var(--accent-soft), var(--bg-cream) 65%);
+    }
+
+    .login-gate.hidden {
+      display: none;
+    }
+
+    .login-gate-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--white);
+      border: 3px solid var(--accent-main);
+      border-radius: 28px;
+      padding: 28px 24px;
+      box-shadow: 0 18px 42px var(--accent-shadow);
+    }
+
+    .app-shell {
+      display: block;
+    }
+
+    .app-shell.locked {
+      display: none;
+    }
+
+    /* Navbar */
     header {
       position: sticky;
       top: 0;
       z-index: 45;
-      background: rgba(255, 253, 249, 0.96);
+      background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(12px);
-      border-bottom: 3px solid var(--accent-soft);
-      box-shadow: 0 4px 16px rgba(74, 59, 66, 0.05);
+      border-bottom: 2.5px solid var(--accent-soft);
+      box-shadow: 0 4px 16px rgba(43, 24, 34, 0.05);
     }
 
     .nav-wrap {
@@ -93,12 +134,6 @@
       flex-wrap: wrap;
     }
 
-    .brand-group {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
     .brand-title {
       font-size: 1.05rem;
       font-weight: 800;
@@ -106,18 +141,18 @@
       text-decoration: none;
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 8px;
       line-height: 1.15;
     }
 
     .brand-pill {
-      background: var(--matcha-light);
-      color: var(--matcha-dark);
+      background: var(--accent-tint-bg);
+      color: var(--accent-dark);
       font-size: 0.68rem;
       font-weight: 700;
       padding: 3px 9px;
       border-radius: 999px;
-      border: 1.5px solid var(--matcha-main);
+      border: 1.5px solid var(--accent-soft);
       white-space: nowrap;
     }
 
@@ -192,21 +227,142 @@
     }
 
     .btn-login-nav {
-      background: var(--accent-main);
-      color: var(--white);
-      border: none;
+      background: var(--accent-tint-bg);
+      color: var(--accent-dark);
+      border: 1.5px solid var(--accent-soft);
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-weight: 800;
       font-size: 0.8rem;
-      padding: 6px 13px;
+      padding: 6px 12px;
       border-radius: 999px;
       cursor: pointer;
-      box-shadow: 0 3px 0 var(--accent-dark);
       white-space: nowrap;
     }
 
     .btn-login-nav:hover {
+      background: var(--accent-soft);
+    }
+
+    /* Hero Banner Gaya Referensi */
+    .hero-banner {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--hero-bg-1) 0%, var(--hero-bg-2) 100%);
+      color: var(--hero-text);
+      padding: 54px 20px 58px;
+      border-bottom: 4px solid var(--accent-main);
+    }
+
+    .hero-decor-circle {
+      position: absolute;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      pointer-events: none;
+    }
+
+    .hero-decor-1 {
+      width: 240px;
+      height: 240px;
+      top: -60px;
+      right: -50px;
+    }
+
+    .hero-decor-2 {
+      width: 140px;
+      height: 140px;
+      bottom: -40px;
+      left: 8%;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .hero-kicker {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--hero-sub);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .hero-banner h1 {
+      font-size: 2.55rem;
+      line-height: 1.12;
+      color: var(--hero-text);
+      margin-bottom: 14px;
+    }
+
+    .hero-highlight {
+      color: var(--accent-main);
+      display: block;
+    }
+
+    .hero-banner p {
+      font-size: 1rem;
+      font-weight: 500;
+      line-height: 1.65;
+      color: var(--hero-sub);
+      max-width: 560px;
+      margin-bottom: 24px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 290px;
+    }
+
+    .btn-hero-primary {
+      background: var(--accent-main);
+      color: var(--white);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 0.95rem;
+      padding: 13px 20px;
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px var(--accent-shadow-btn);
+      transition: all 0.18s ease;
+      text-align: center;
+    }
+
+    .btn-hero-primary:hover {
       background: var(--accent-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-hero-secondary {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--hero-text);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 11px 20px;
+      border: 1.5px solid rgba(255, 255, 255, 0.24);
+      border-radius: 14px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      text-align: center;
+    }
+
+    .btn-hero-secondary:hover {
+      background: rgba(255, 255, 255, 0.15);
     }
 
     main {
@@ -217,16 +373,16 @@
 
     .personal-banner {
       background: var(--white);
-      border: 2.5px solid var(--matcha-main);
+      border: 2.5px solid var(--accent-soft);
       border-radius: 22px;
       padding: 14px 20px;
-      margin-bottom: 20px;
+      margin-bottom: 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 12px;
-      box-shadow: 0 8px 20px rgba(78, 122, 75, 0.08);
+      box-shadow: 0 8px 20px var(--accent-shadow);
     }
 
     .personal-stats {
@@ -237,8 +393,9 @@
     }
 
     .stat-chip {
-      background: var(--matcha-light);
-      color: var(--matcha-dark);
+      background: var(--accent-tint-bg);
+      color: var(--accent-dark);
+      border: 1px solid var(--accent-soft);
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.74rem;
       font-weight: 700;
@@ -246,43 +403,16 @@
       border-radius: 999px;
     }
 
-    .hero-card {
-      background: var(--white);
-      border: 3px solid var(--accent-soft);
-      border-radius: 30px;
-      padding: 32px;
-      box-shadow: 0 12px 28px var(--accent-shadow);
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      align-items: center;
-      gap: 24px;
-      margin-bottom: 34px;
-    }
-
     .hero-tag {
       display: inline-block;
-      background: var(--matcha-light);
-      color: var(--matcha-dark);
+      background: var(--accent-tint-bg);
+      color: var(--accent-dark);
+      border: 1px solid var(--accent-soft);
       font-weight: 700;
       font-size: 0.74rem;
       padding: 5px 14px;
       border-radius: 999px;
       margin-bottom: 12px;
-    }
-
-    .hero-card h1 {
-      font-size: 2.25rem;
-      line-height: 1.15;
-      color: var(--accent-dark);
-      margin-bottom: 12px;
-    }
-
-    .hero-card p {
-      font-size: 0.98rem;
-      font-weight: 500;
-      line-height: 1.65;
-      color: var(--text-muted);
-      margin-bottom: 20px;
     }
 
     .btn-accent {
@@ -310,20 +440,21 @@
     }
 
     .btn-matcha {
-      background: var(--matcha-light);
-      color: var(--matcha-dark);
+      background: var(--accent-tint-bg);
+      color: var(--accent-dark);
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-weight: 700;
       font-size: 0.88rem;
       padding: 9px 15px;
-      border: 2px solid var(--matcha-main);
+      border: 2px solid var(--accent-soft);
       border-radius: 15px;
       cursor: pointer;
       transition: all 0.15s ease;
     }
 
     .btn-matcha:hover, .btn-matcha.active-mode {
-      background: var(--matcha-main);
+      background: var(--accent-main);
+      border-color: var(--accent-main);
       color: var(--white);
     }
 
@@ -335,17 +466,17 @@
     }
 
     .speech-bubble {
-      background: var(--cream-soft);
+      background: var(--white);
       border: 2.5px solid var(--accent-main);
       border-radius: 20px;
-      padding: 11px 16px;
+      padding: 10px 15px;
       font-weight: 700;
-      font-size: 0.9rem;
+      font-size: 0.86rem;
       color: var(--text-dark);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       position: relative;
       box-shadow: 0 6px 16px var(--accent-glow);
-      max-width: 280px;
+      max-width: 260px;
     }
 
     .speech-bubble::after {
@@ -428,7 +559,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      box-shadow: 0 8px 20px rgba(74, 59, 66, 0.05);
+      box-shadow: 0 8px 20px rgba(43, 24, 34, 0.05);
     }
 
     .chapter-card:hover {
@@ -444,8 +575,9 @@
 
     .bab-tag {
       display: inline-block;
-      background: var(--matcha-light);
-      color: var(--matcha-dark);
+      background: var(--accent-tint-bg);
+      color: var(--accent-dark);
+      border: 1px solid var(--accent-soft);
       font-weight: 700;
       font-size: 0.7rem;
       padding: 4px 11px;
@@ -502,7 +634,7 @@
 
     .materi-summary {
       background: var(--cream-soft);
-      border-left: 5px solid var(--matcha-main);
+      border-left: 5px solid var(--accent-main);
       padding: 14px 18px;
       border-radius: 14px;
       line-height: 1.65;
@@ -522,8 +654,8 @@
 
     code {
       font-family: 'JetBrains Mono', monospace;
-      background: var(--matcha-light);
-      color: var(--matcha-dark);
+      background: var(--accent-tint-bg);
+      color: var(--accent-dark);
       padding: 2px 6px;
       border-radius: 6px;
       font-weight: 700;
@@ -564,15 +696,15 @@
       display: flex;
       align-items: center;
       gap: 16px;
-      background: var(--matcha-light);
-      border: 2px solid var(--matcha-main);
+      background: var(--accent-tint-bg);
+      border: 2px solid var(--accent-soft);
       border-radius: 22px;
       padding: 14px 18px;
       margin-top: 10px;
     }
 
     .bunbyte-tip-bar strong {
-      color: var(--matcha-dark);
+      color: var(--accent-dark);
       display: block;
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-weight: 800;
@@ -646,7 +778,7 @@
 
     .pancake-plate {
       background: var(--cream-soft);
-      border: 2.5px solid var(--matcha-main);
+      border: 2.5px solid var(--accent-main);
       border-radius: 22px;
       padding: 18px;
       min-height: 360px;
@@ -683,7 +815,7 @@
     .plate-base {
       height: 14px;
       background: var(--white);
-      border: 2.5px solid var(--matcha-dark);
+      border: 2.5px solid var(--accent-dark);
       border-radius: 999px;
       margin-top: 8px;
     }
@@ -790,8 +922,8 @@
     .c-coklat       { background: #78350f; }
 
     .lan-tester {
-      background: var(--matcha-light);
-      border: 2.5px solid var(--matcha-main);
+      background: var(--accent-tint-bg);
+      border: 2.5px solid var(--accent-soft);
       border-radius: 20px;
       padding: 15px;
       margin-top: 16px;
@@ -814,7 +946,7 @@
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.78rem;
       font-weight: 700;
-      color: var(--matcha-dark);
+      color: var(--accent-dark);
     }
 
     .led-bulb {
@@ -822,14 +954,14 @@
       height: 18px;
       border-radius: 50%;
       background: var(--white);
-      border: 2px solid var(--matcha-main);
+      border: 2px solid var(--accent-main);
       transition: all 0.2s;
     }
 
     .led-bulb.on {
       background: #22c55e;
       box-shadow: 0 0 12px #22c55e;
-      border-color: var(--matcha-dark);
+      border-color: #15803d;
     }
 
     .quiz-layout {
@@ -873,9 +1005,9 @@
     }
 
     .opt-btn.correct {
-      background: var(--matcha-light);
-      border-color: var(--matcha-main);
-      color: var(--matcha-dark);
+      background: #DCFCE7;
+      border-color: #22C55E;
+      color: #166534;
     }
 
     .opt-btn.wrong {
@@ -897,13 +1029,13 @@
       border-radius: 20px;
       padding: 16px;
       text-align: center;
-      opacity: 0.65;
+      opacity: 0.68;
       transition: all 0.25s;
     }
 
     .badge-item.unlocked {
-      background: var(--matcha-light);
-      border: 2.5px solid var(--matcha-main);
+      background: var(--accent-tint-bg);
+      border: 2.5px solid var(--accent-main);
       opacity: 1;
       transform: translateY(-2px);
     }
@@ -984,32 +1116,6 @@
       color: var(--text-dark);
     }
 
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(43, 29, 36, 0.45);
-      backdrop-filter: blur(4px);
-      z-index: 90;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-card {
-      width: 100%;
-      max-width: 420px;
-      background: var(--white);
-      border: 3px solid var(--accent-main);
-      border-radius: 26px;
-      padding: 24px;
-      box-shadow: 0 18px 40px rgba(43, 29, 36, 0.22);
-    }
-
     .corner-buddy {
       position: fixed;
       right: 14px;
@@ -1024,14 +1130,14 @@
     .corner-bubble {
       pointer-events: auto;
       background: var(--white);
-      border: 2px solid var(--matcha-main);
+      border: 2px solid var(--accent-main);
       color: var(--text-dark);
       font-size: 0.76rem;
       font-weight: 700;
       padding: 6px 11px;
       border-radius: 15px;
       margin-bottom: 6px;
-      box-shadow: 0 6px 16px rgba(74, 59, 66, 0.12);
+      box-shadow: 0 6px 16px rgba(43, 24, 34, 0.12);
       max-width: 175px;
       text-align: center;
       line-height: 1.3;
@@ -1074,9 +1180,11 @@
     }
 
     @media (max-width: 820px) {
-      .hero-card, .quiz-layout, .tebak-box, .pancake-arena, .form-row-2 { grid-template-columns: 1fr; }
-      .hero-card { padding: 22px 16px; text-align: center; }
-      .hero-card h1 { font-size: 1.8rem; }
+      .hero-inner, .quiz-layout, .tebak-box, .pancake-arena, .form-row-2 { grid-template-columns: 1fr; }
+      .hero-banner { padding: 38px 16px 42px; text-align: center; }
+      .hero-banner h1 { font-size: 1.9rem; }
+      .hero-banner p { margin-left: auto; margin-right: auto; }
+      .hero-actions { max-width: 100%; }
       .panel-box { padding: 18px 14px; }
       .utp-slots { grid-template-columns: repeat(4, 1fr); }
       .bunbyte-tip-bar { flex-direction: column; text-align: center; }
@@ -1090,239 +1198,254 @@
 </head>
 <body>
 
-  <header>
-    <div class="nav-wrap">
-      <div class="brand-group">
+  <!-- Halaman Login Awal -->
+  <section class="login-gate" id="loginGate">
+    <div class="login-gate-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:14px;">
+        <span class="hero-tag" style="margin:0;">🐰 TKJ LEARNING PORTAL</span>
+        <div class="gender-switch" role="group" aria-label="Pilih tema pink atau biru">
+          <button class="gender-btn active" id="gateBtnCewe" onclick="setGenderTheme('cewe')">♀ Pink</button>
+          <button class="gender-btn" id="gateBtnCowo" onclick="setGenderTheme('cowo')">♂ Biru</button>
+        </div>
+      </div>
+
+      <h2 style="font-size:1.55rem; color:var(--accent-dark); margin-bottom:6px;">Masuk ke Ruang Belajar</h2>
+      <p style="font-size:0.88rem; color:var(--text-muted); font-weight:500; line-height:1.5; margin-bottom:18px;">
+        Silakan isi nama dan kelas terlebih dahulu untuk mempersonalisasi halaman, progres kuis, dan komentar.
+      </p>
+
+      <form onsubmit="prosesLoginAwal(event)" style="display:grid; gap:12px;">
+        <div>
+          <label style="display:block; font-size:0.82rem; font-weight:700; margin-bottom:4px;">Nama Lengkap</label>
+          <input type="text" class="field-input" id="gateNamaInput" placeholder="Contoh: Tarisa Puspita Maharani" required />
+        </div>
+        <div>
+          <label style="display:block; font-size:0.82rem; font-weight:700; margin-bottom:4px;">Kelas / Peran</label>
+          <input type="text" class="field-input" id="gateKelasInput" placeholder="Contoh: XI TKJ 1" required />
+        </div>
+        <button type="submit" class="btn-accent" style="width:100%; margin-top:4px;">Masuk ke Website →</button>
+        <button type="button" class="btn-matcha" style="width:100%;" onclick="masukSebagaiTamu()">Masuk Cepat sebagai Tamu</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Aplikasi Utama -->
+  <div class="app-shell locked" id="appShell">
+    <header>
+      <div class="nav-wrap">
         <a href="#" class="brand-title" onclick="scrollKe('hero')">
           <span>🐰 TKJ LEARNING</span>
           <span class="brand-pill" id="modeBadgeNav">Mode Cewek</span>
         </a>
-      </div>
 
-      <div class="nav-center">
-        <div class="nav-links">
-          <button class="nav-btn active" onclick="scrollKe('hero', this)">Home</button>
-          <button class="nav-btn" onclick="scrollKe('materi-section', this)">5 Materi</button>
-          <button class="nav-btn" onclick="scrollKe('interactive-section', this)">Game & Praktik</button>
-          <button class="nav-btn" onclick="scrollKe('kuis-section', this)">Kuis (5 Soal)</button>
-          <button class="nav-btn" onclick="scrollKe('komentar-section', this)">Komentar</button>
-        </div>
-
-        <div class="gender-switch" role="group" aria-label="Pilih mode tema cewek atau cowok">
-          <button class="gender-btn active" id="btnModeCewe" onclick="setGenderTheme('cewe')">♀ Cewek</button>
-          <button class="gender-btn" id="btnModeCowo" onclick="setGenderTheme('cowo')">♂ Cowok</button>
-        </div>
-
-        <button class="btn-login-nav" id="btnNavLogin" onclick="bukaModalLogin()">🔐 Login</button>
-      </div>
-    </div>
-  </header>
-
-  <main>
-    <div class="personal-banner" id="personalBanner">
-      <div>
-        <strong style="font-size:1rem; color:var(--accent-dark);" id="greetingText">Halo, Pengunjung TKJ!</strong>
-        <p style="font-size:0.84rem; color:var(--text-muted); font-weight:600; margin-top:2px;" id="greetingSubtext">
-          Login dulu biar progres kuis, lencana, dan sapaan belajarmu dipersonalisasi otomatis.
-        </p>
-      </div>
-      <div class="personal-stats">
-        <span class="stat-chip" id="statBadges">Lencana: 0/7</span>
-        <span class="stat-chip" id="statLastQuiz">Kuis Terakhir: -</span>
-        <button class="btn-matcha" style="padding:6px 12px; font-size:0.8rem;" id="btnBannerAction" onclick="bukaModalLogin()">Masuk Akun</button>
-      </div>
-    </div>
-
-    <section class="hero-card" id="hero">
-      <div>
-        <h1 id="heroTitleText">Belajar TKJ Seru & Terstruktur Bareng BUNBYTE!</h1>
-        <p>
-          Selamat datang di <strong>TKJ LEARNING PLATFORM</strong>! Kuasai 5 materi inti TKJ—mulai dari Jaringan Komputer, Komponen Komputer, Kabel LAN, OSI Layer, hingga IP Address & Subnetting—lengkap dengan mini-game, simulasi crimping, pencarian materi, komentar, dan kuis 5 soal tiap bab!
-        </p>
-        <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:inherit;">
-          <button class="btn-accent" onclick="scrollKe('materi-section')">Mulai Belajar 🚀</button>
-          <button class="btn-matcha" onclick="gantiDialogHero()">Sapa BUNBYTE 💬</button>
-        </div>
-      </div>
-
-      <div class="mascot-stage">
-        <div class="speech-bubble" id="heroBubble">
-          "Hiii! Siap belajar di TKJ Learning Platform?"
-        </div>
-        <div class="bunbyte-float" id="heroMascotSlot" onclick="gantiDialogHero()" title="Klik BUNBYTE!"></div>
-      </div>
-    </section>
-
-    <section id="materi-section">
-      <div class="sec-head">
-        <h2>📘 5 Materi Utama TKJ</h2>
-        <p>Cari topik materi TKJ atau klik salah satu bab untuk membaca materi, membuka praktik/game, dan mengerjakan kuis</p>
-      </div>
-
-      <div class="search-bar-wrap">
-        <span>🔍</span>
-        <input
-          type="text"
-          class="search-input"
-          id="searchMateriInput"
-          placeholder="Cari materi (misal: OSI, Subnetting, Kabel LAN, RAM, Switch)..."
-          oninput="filterMateri()"
-        />
-        <button class="btn-matcha" style="padding:5px 10px; font-size:0.78rem;" onclick="resetPencarianMateri()">Reset</button>
-      </div>
-
-      <div class="chapters-grid" id="chaptersGrid"></div>
-
-      <div class="panel-box" id="readerPanel">
-        <div class="panel-top">
-          <span class="hero-tag" style="margin:0;" id="readerBadge">MATERI 1 • JARINGAN KOMPUTER</span>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button class="btn-matcha" onclick="gantiBab(-1)">← Sebelumnya</button>
-            <button class="btn-matcha" onclick="gantiBab(1)">Berikutnya →</button>
+        <div class="nav-center">
+          <div class="nav-links">
+            <button class="nav-btn active" onclick="scrollKe('hero', this)">Home</button>
+            <button class="nav-btn" onclick="scrollKe('materi-section', this)">5 Materi</button>
+            <button class="nav-btn" onclick="scrollKe('interactive-section', this)">Game & Praktik</button>
+            <button class="nav-btn" onclick="scrollKe('kuis-section', this)">Kuis (5 Soal)</button>
+            <button class="nav-btn" onclick="scrollKe('komentar-section', this)">Komentar</button>
           </div>
-        </div>
 
-        <h2 id="readerTitle">Pengenalan Jaringan Komputer</h2>
-        <div class="materi-summary" id="readerSummary"></div>
-        <ul class="materi-points" id="readerPoints"></ul>
-
-        <div id="komponenGalleryWrap" style="display:none;">
-          <h3 style="color:var(--accent-dark); margin-bottom:6px;">🖼️ Galeri Ilustrasi Komponen Komputer</h3>
-          <div class="hw-gallery" id="hwGalleryGrid"></div>
-        </div>
-
-        <div class="bunbyte-tip-bar">
-          <div id="materiMascotSlot" style="flex-shrink:0;"></div>
-          <div>
-            <strong>💡 Tips Belajar dari BUNBYTE:</strong>
-            <span id="materiTipText"></span>
+          <div class="gender-switch" role="group" aria-label="Pilih mode tema cewek atau cowok">
+            <button class="gender-btn active" id="btnModeCewe" onclick="setGenderTheme('cewe')">♀ Cewek</button>
+            <button class="gender-btn" id="btnModeCowo" onclick="setGenderTheme('cowo')">♂ Cowok</button>
           </div>
-        </div>
 
-        <div style="margin-top:20px; display:flex; gap:10px; justify-content:flex-end; flex-wrap:wrap;">
-          <button class="btn-matcha" id="btnKeAktivitas" onclick="scrollKe('interactive-section')">Buka Praktik / Game 🎮</button>
-          <button class="btn-accent" onclick="mulaiKuisBab(true)">Kerjakan Kuis 5 Soal 📝</button>
+          <button class="btn-login-nav" id="btnNavLogin" onclick="bukaHalamanLogin()">🔐 Ganti Akun</button>
         </div>
       </div>
-    </section>
+    </header>
 
-    <section class="panel-box" id="interactive-section">
-      <div class="panel-top">
+    <!-- Hero Banner bergaya referensi -->
+    <section class="hero-banner" id="hero">
+      <div class="hero-decor-circle hero-decor-1"></div>
+      <div class="hero-decor-circle hero-decor-2"></div>
+
+      <div class="hero-inner">
         <div>
-          <span class="hero-tag" style="margin-bottom:6px;" id="interBadge">AKTIVITAS INTERAKTIF</span>
-          <h2 style="margin-bottom:2px;" id="interTitle">Aktivitas Bab</h2>
-        </div>
-        <div style="display:flex; gap:6px; flex-wrap:wrap;">
-          <button class="btn-matcha" onclick="pilihBab(0, false)">1. Jaringan</button>
-          <button class="btn-matcha" onclick="pilihBab(1, false)">2. Tebak Komponen</button>
-          <button class="btn-matcha" onclick="pilihBab(2, false)">3. Kabel LAN</button>
-          <button class="btn-matcha" onclick="pilihBab(3, false)">4. OSI Pancake</button>
-          <button class="btn-matcha" onclick="pilihBab(4, false)">5. IP & Subnetting</button>
-        </div>
-      </div>
+          <span class="hero-kicker" id="heroKickerText">PLATFORM PEMBELAJARAN INTERAKTIF TKJ</span>
+          <h1>
+            TKJ LEARNING PLATFORM
+            <span class="hero-highlight">Jaringan, Hardware &amp; LAN</span>
+          </h1>
+          <p id="heroDescText">
+            Selamat datang di pusat belajar interaktif siswa TKJ. Pelajari 5 materi inti jaringan komputer, komponen PC, kabel LAN, OSI Layer, hingga IP Address &amp; Subnetting dengan praktik dan kuis 5 soal tiap bab.
+          </p>
 
-      <div id="interactiveContent"></div>
-    </section>
-
-    <section class="panel-box" id="kuis-section">
-      <div class="panel-top">
-        <span class="hero-tag" style="margin:0;" id="quizBadge">KUIS 5 SOAL • MATERI 1</span>
-        <span class="mono-label" style="font-weight:700; font-size:0.86rem; color:var(--accent-dark);" id="quizCounter">Soal 1 dari 5</span>
-      </div>
-
-      <div class="quiz-layout" id="quizContainer">
-        <div>
-          <div class="quiz-question" id="quizQuestionText">Memuat pertanyaan...</div>
-          <div class="options-list" id="quizOptions"></div>
-          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;">
-            <button class="btn-accent" id="btnNextSoal" onclick="lanjutSoal()" style="display:none;">Soal Berikutnya →</button>
+          <div class="hero-actions">
+            <button class="btn-hero-primary" onclick="scrollKe('materi-section')">Lihat Panduan Materi ↓</button>
+            <button class="btn-hero-secondary" onclick="scrollKe('interactive-section')">Cek Game &amp; Praktik</button>
           </div>
         </div>
 
         <div class="mascot-stage">
-          <div class="speech-bubble" id="quizBubble">"Let's explore the world of technology!"</div>
-          <div id="quizMascotSlot"></div>
+          <div class="speech-bubble" id="heroBubble">"Hiii! Siap belajar di TKJ Learning Platform?"</div>
+          <div class="bunbyte-float" id="heroMascotSlot" onclick="gantiDialogHero()" title="Klik BUNBYTE!"></div>
         </div>
       </div>
     </section>
 
-    <section class="panel-box" id="achievement-section">
-      <div class="sec-head" style="margin-bottom:14px;">
-        <h2>🏆 Achievement TKJ LEARNING PLATFORM</h2>
-        <p>Selesaikan kuis 5 soal tiap bab (nilai ≥ 80) dan selesaikan game/praktik untuk membuka semua lencana!</p>
+    <main>
+      <div class="personal-banner" id="personalBanner">
+        <div>
+          <strong style="font-size:1rem; color:var(--accent-dark);" id="greetingText">Halo, Pengunjung TKJ!</strong>
+          <p style="font-size:0.84rem; color:var(--text-muted); font-weight:600; margin-top:2px;" id="greetingSubtext">
+            Progres kuis, lencana, dan komentar tersimpan otomatis di browser ini.
+          </p>
+        </div>
+        <div class="personal-stats">
+          <span class="stat-chip" id="statBadges">Lencana: 0/7</span>
+          <span class="stat-chip" id="statLastQuiz">Kuis Terakhir: -</span>
+          <button class="btn-matcha" style="padding:6px 12px; font-size:0.8rem;" onclick="bukaHalamanLogin()">Halaman Login</button>
+        </div>
       </div>
 
-      <div class="bunbyte-tip-bar" style="background:var(--accent-tint-bg); border-color:var(--accent-main); margin-bottom:18px;">
-        <div id="achieveMascotSlot" style="flex-shrink:0;"></div>
-        <div>
-          <strong style="color:var(--accent-dark);">🐰 Pesan Spesial BUNBYTE:</strong>
-          <span id="achieveSpeech">"Hiii! Siap belajar TKJ hari ini? Ayo taklukkan 5 materi dan game serunya!"</span>
+      <section id="materi-section">
+        <div class="sec-head">
+          <h2>📘 5 Materi Utama TKJ</h2>
+          <p>Cari topik materi TKJ atau klik salah satu bab untuk membaca materi, membuka praktik/game, dan mengerjakan kuis</p>
         </div>
-      </div>
 
-      <div class="badges-grid" id="badgesGrid"></div>
-    </section>
+        <div class="search-bar-wrap">
+          <span>🔍</span>
+          <input
+            type="text"
+            class="search-input"
+            id="searchMateriInput"
+            placeholder="Cari materi (misal: OSI, Subnetting, Kabel LAN, RAM, Switch)..."
+            oninput="filterMateri()"
+          />
+          <button class="btn-matcha" style="padding:5px 10px; font-size:0.78rem;" onclick="resetPencarianMateri()">Reset</button>
+        </div>
 
-    <section class="panel-box" id="komentar-section">
-      <div class="panel-top">
-        <div>
-          <span class="hero-tag" style="margin-bottom:6px;">INTERAKSI DINAMIS • KOMENTAR</span>
-          <h2 style="margin-bottom:2px;">💬 Komentar & Catatan Belajar</h2>
-        </div>
-        <input
-          type="text"
-          class="field-input"
-          id="cariKomentarInput"
-          style="max-width:240px;"
-          placeholder="Cari komentar..."
-          oninput="renderKomentar()"
-        />
-      </div>
+        <div class="chapters-grid" id="chaptersGrid"></div>
 
-      <form class="comment-form" onsubmit="tambahKomentar(event)">
-        <div class="form-row-2">
-          <input type="text" class="field-input" id="komentarNama" placeholder="Nama kamu (otomatis terisi jika sudah login)" required />
-          <input type="text" class="field-input" id="komentarKelas" placeholder="Kelas (misal: XI TKJ 1)" />
-        </div>
-        <textarea class="field-textarea" id="komentarIsi" rows="2" placeholder="Tulis komentar, pertanyaan materi, atau catatan uprak di sini..." required></textarea>
-        <div style="display:flex; justify-content:flex-end;">
-          <button type="submit" class="btn-accent">Kirim Komentar 💌</button>
-        </div>
-      </form>
+        <div class="panel-box" id="readerPanel">
+          <div class="panel-top">
+            <span class="hero-tag" style="margin:0;" id="readerBadge">MATERI 1 • JARINGAN KOMPUTER</span>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn-matcha" onclick="gantiBab(-1)">← Sebelumnya</button>
+              <button class="btn-matcha" onclick="gantiBab(1)">Berikutnya →</button>
+            </div>
+          </div>
 
-      <div class="comment-list" id="commentList"></div>
-    </section>
-  </main>
+          <h2 id="readerTitle">Pengenalan Jaringan Komputer</h2>
+          <div class="materi-summary" id="readerSummary"></div>
+          <ul class="materi-points" id="readerPoints"></ul>
 
-  <div class="modal-backdrop" id="loginModal" onclick="tutupModalBackdrop(event)">
-    <div class="modal-card">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-        <h3 style="font-size:1.3rem; color:var(--accent-dark);">🔐 Login Akun Belajar</h3>
-        <button class="btn-matcha" style="padding:4px 10px; font-size:0.8rem;" onclick="tutupModalLogin()">✕</button>
-      </div>
-      <p style="font-size:0.86rem; color:var(--text-muted); font-weight:500; margin-bottom:14px;">
-        Masuk untuk mempersonalisasi sapaan, menyimpan progres kuis & lencana, serta mengisi komentar otomatis.
-      </p>
-      <form onsubmit="prosesLogin(event)" style="display:grid; gap:12px;">
-        <div>
-          <label style="display:block; font-size:0.82rem; font-weight:700; margin-bottom:4px;">Nama Lengkap</label>
-          <input type="text" class="field-input" id="loginNamaInput" placeholder="Contoh: Tarisa Puspita Maharani" required />
+          <div id="komponenGalleryWrap" style="display:none;">
+            <h3 style="color:var(--accent-dark); margin-bottom:6px;">🖼️ Galeri Ilustrasi Komponen Komputer</h3>
+            <div class="hw-gallery" id="hwGalleryGrid"></div>
+          </div>
+
+          <div class="bunbyte-tip-bar">
+            <div id="materiMascotSlot" style="flex-shrink:0;"></div>
+            <div>
+              <strong>💡 Tips Belajar dari BUNBYTE:</strong>
+              <span id="materiTipText"></span>
+            </div>
+          </div>
+
+          <div style="margin-top:20px; display:flex; gap:10px; justify-content:flex-end; flex-wrap:wrap;">
+            <button class="btn-matcha" id="btnKeAktivitas" onclick="scrollKe('interactive-section')">Buka Praktik / Game 🎮</button>
+            <button class="btn-accent" onclick="mulaiKuisBab(true)">Kerjakan Kuis 5 Soal 📝</button>
+          </div>
         </div>
-        <div>
-          <label style="display:block; font-size:0.82rem; font-weight:700; margin-bottom:4px;">Kelas / Peran</label>
-          <input type="text" class="field-input" id="loginKelasInput" placeholder="Contoh: XI TKJ 1 atau Guru Penguji" required />
+      </section>
+
+      <section class="panel-box" id="interactive-section">
+        <div class="panel-top">
+          <div>
+            <span class="hero-tag" style="margin-bottom:6px;" id="interBadge">AKTIVITAS INTERAKTIF</span>
+            <h2 style="margin-bottom:2px;" id="interTitle">Aktivitas Bab</h2>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="btn-matcha" onclick="pilihBab(0, false)">1. Jaringan</button>
+            <button class="btn-matcha" onclick="pilihBab(1, false)">2. Tebak Komponen</button>
+            <button class="btn-matcha" onclick="pilihBab(2, false)">3. Kabel LAN</button>
+            <button class="btn-matcha" onclick="pilihBab(3, false)">4. OSI Pancake</button>
+            <button class="btn-matcha" onclick="pilihBab(4, false)">5. IP & Subnetting</button>
+          </div>
         </div>
-        <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:4px;">
-          <button type="button" class="btn-matcha" onclick="logoutAkun()">Logout</button>
-          <button type="submit" class="btn-accent">Simpan & Masuk ✨</button>
+
+        <div id="interactiveContent"></div>
+      </section>
+
+      <section class="panel-box" id="kuis-section">
+        <div class="panel-top">
+          <span class="hero-tag" style="margin:0;" id="quizBadge">KUIS 5 SOAL • MATERI 1</span>
+          <span class="mono-label" style="font-weight:700; font-size:0.86rem; color:var(--accent-dark);" id="quizCounter">Soal 1 dari 5</span>
         </div>
-      </form>
+
+        <div class="quiz-layout" id="quizContainer">
+          <div>
+            <div class="quiz-question" id="quizQuestionText">Memuat pertanyaan...</div>
+            <div class="options-list" id="quizOptions"></div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;">
+              <button class="btn-accent" id="btnNextSoal" onclick="lanjutSoal()" style="display:none;">Soal Berikutnya →</button>
+            </div>
+          </div>
+
+          <div class="mascot-stage">
+            <div class="speech-bubble" id="quizBubble">"Let's explore the world of technology!"</div>
+            <div id="quizMascotSlot"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel-box" id="achievement-section">
+        <div class="sec-head" style="margin-bottom:14px;">
+          <h2>🏆 Achievement TKJ LEARNING PLATFORM</h2>
+          <p>Selesaikan kuis 5 soal tiap bab (nilai ≥ 80) dan selesaikan game/praktik untuk membuka semua lencana!</p>
+        </div>
+
+        <div class="bunbyte-tip-bar" style="margin-bottom:18px;">
+          <div id="achieveMascotSlot" style="flex-shrink:0;"></div>
+          <div>
+            <strong style="color:var(--accent-dark);">🐰 Pesan Spesial BUNBYTE:</strong>
+            <span id="achieveSpeech">"Hiii! Siap belajar TKJ hari ini? Ayo taklukkan 5 materi dan game serunya!"</span>
+          </div>
+        </div>
+
+        <div class="badges-grid" id="badgesGrid"></div>
+      </section>
+
+      <section class="panel-box" id="komentar-section">
+        <div class="panel-top">
+          <div>
+            <span class="hero-tag" style="margin-bottom:6px;">INTERAKSI DINAMIS • KOMENTAR</span>
+            <h2 style="margin-bottom:2px;">💬 Komentar & Catatan Belajar</h2>
+          </div>
+          <input
+            type="text"
+            class="field-input"
+            id="cariKomentarInput"
+            style="max-width:240px;"
+            placeholder="Cari komentar..."
+            oninput="renderKomentar()"
+          />
+        </div>
+
+        <form class="comment-form" onsubmit="tambahKomentar(event)">
+          <div class="form-row-2">
+            <input type="text" class="field-input" id="komentarNama" placeholder="Nama kamu" required />
+            <input type="text" class="field-input" id="komentarKelas" placeholder="Kelas (misal: XI TKJ 1)" />
+          </div>
+          <textarea class="field-textarea" id="komentarIsi" rows="2" placeholder="Tulis komentar, pertanyaan materi, atau catatan uprak di sini..." required></textarea>
+          <div style="display:flex; justify-content:flex-end;">
+            <button type="submit" class="btn-accent">Kirim Komentar 💌</button>
+          </div>
+        </form>
+
+        <div class="comment-list" id="commentList"></div>
+      </section>
+    </main>
+
+    <div class="corner-buddy">
+      <div class="corner-bubble" id="cornerBubble">"Hiii! Siap belajar TKJ hari ini?"</div>
+      <div class="corner-avatar" id="cornerMascotSlot" onclick="sapaCornerBuddy()" title="Klik BUNBYTE teman belajarmu!"></div>
     </div>
-  </div>
-
-  <div class="corner-buddy">
-    <div class="corner-bubble" id="cornerBubble">"Hiii! Siap belajar TKJ hari ini?"</div>
-    <div class="corner-avatar" id="cornerMascotSlot" onclick="sapaCornerBuddy()" title="Klik BUNBYTE teman belajarmu!"></div>
   </div>
 
   <script>
@@ -1343,7 +1466,7 @@
         id: 1,
         nama: 'BUNBYTE (Asisten TKJ)',
         kelas: 'XI TKJ 1',
-        isi: 'Selamat datang di TKJ Learning Platform! Coba login dulu lalu kerjakan kuis 5 soal tiap bab ya.',
+        isi: 'Selamat datang di TKJ Learning Platform! Silakan eksplorasi 5 materi, simulasi kabel LAN, game, dan kuisnya.',
         waktu: 'Hari ini • 08.00'
       }
     ];
@@ -1361,85 +1484,95 @@
       }
     }
 
+    function bukaHalamanLogin() {
+      if (currentUser) {
+        document.getElementById('gateNamaInput').value = currentUser.nama || '';
+        document.getElementById('gateKelasInput').value = currentUser.kelas || '';
+      }
+      document.getElementById('loginGate').classList.remove('hidden');
+      document.getElementById('appShell').classList.add('locked');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function masukKeAplikasi() {
+      document.getElementById('loginGate').classList.add('hidden');
+      document.getElementById('appShell').classList.remove('locked');
+      updatePersonalisasi();
+      refreshAllMascots();
+      renderKomentar();
+    }
+
+    function prosesLoginAwal(e) {
+      e.preventDefault();
+      const nama = document.getElementById('gateNamaInput').value.trim();
+      const kelas = document.getElementById('gateKelasInput').value.trim();
+      if (!nama || !kelas) return;
+      currentUser = { nama, kelas };
+      simpanState();
+      masukKeAplikasi();
+    }
+
+    function masukSebagaiTamu() {
+      currentUser = { nama: 'Siswa TKJ', kelas: 'XI TKJ 1' };
+      simpanState();
+      masukKeAplikasi();
+    }
+
     function setGenderTheme(gender) {
       currentGender = gender;
       localStorage.setItem(STORAGE_KEYS.theme, gender);
       const isCowo = gender === 'cowo';
       document.body.classList.toggle('theme-cowo', isCowo);
-      document.getElementById('btnModeCewe').classList.toggle('active', !isCowo);
-      document.getElementById('btnModeCowo').classList.toggle('active', isCowo);
-      document.getElementById('modeBadgeNav').textContent = isCowo ? 'Mode Cowok' : 'Mode Cewek';
+
+      ['btnModeCewe', 'gateBtnCewe'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle('active', !isCowo);
+      });
+      ['btnModeCowo', 'gateBtnCowo'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle('active', isCowo);
+      });
+
+      const badgeNav = document.getElementById('modeBadgeNav');
+      if (badgeNav) badgeNav.textContent = isCowo ? 'Mode Cowok' : 'Mode Cewek';
+
       updatePersonalisasi();
       refreshAllMascots();
     }
 
-    function bukaModalLogin() {
-      if (currentUser) {
-        document.getElementById('loginNamaInput').value = currentUser.nama || '';
-        document.getElementById('loginKelasInput').value = currentUser.kelas || '';
-      }
-      document.getElementById('loginModal').classList.add('open');
-    }
-
-    function tutupModalLogin() {
-      document.getElementById('loginModal').classList.remove('open');
-    }
-
-    function tutupModalBackdrop(e) {
-      if (e.target.id === 'loginModal') tutupModalLogin();
-    }
-
-    function prosesLogin(e) {
-      e.preventDefault();
-      const nama = document.getElementById('loginNamaInput').value.trim();
-      const kelas = document.getElementById('loginKelasInput').value.trim();
-      if (!nama || !kelas) return;
-      currentUser = { nama, kelas };
-      simpanState();
-      updatePersonalisasi();
-      tutupModalLogin();
-    }
-
-    function logoutAkun() {
-      currentUser = null;
-      simpanState();
-      document.getElementById('loginNamaInput').value = '';
-      document.getElementById('loginKelasInput').value = '';
-      updatePersonalisasi();
-      tutupModalLogin();
-    }
-
     function updatePersonalisasi() {
       const jumlahLencana = lencanaTerbuka.filter(Boolean).length;
-      document.getElementById('statBadges').textContent = `Lencana: ${jumlahLencana}/7`;
-      document.getElementById('statLastQuiz').textContent = lastQuizInfo
-        ? `Kuis Terakhir: ${lastQuizInfo.bab} (${lastQuizInfo.nilai})`
-        : 'Kuis Terakhir: -';
+      const statBadges = document.getElementById('statBadges');
+      const statLastQuiz = document.getElementById('statLastQuiz');
+      if (statBadges) statBadges.textContent = `Lencana: ${jumlahLencana}/7`;
+      if (statLastQuiz) {
+        statLastQuiz.textContent = lastQuizInfo
+          ? `Kuis Terakhir: ${lastQuizInfo.bab} (${lastQuizInfo.nilai})`
+          : 'Kuis Terakhir: -';
+      }
 
       const greetEl = document.getElementById('greetingText');
       const subEl = document.getElementById('greetingSubtext');
+      const heroKicker = document.getElementById('heroKickerText');
       const heroBubble = document.getElementById('heroBubble');
       const btnNavLogin = document.getElementById('btnNavLogin');
-      const btnBannerAction = document.getElementById('btnBannerAction');
       const komenNama = document.getElementById('komentarNama');
       const komenKelas = document.getElementById('komentarKelas');
 
       if (currentUser) {
-        greetEl.textContent = `Halo, ${currentUser.nama} (${currentUser.kelas})! ✨`;
-        subEl.textContent = `Konten dipersonalisasi aktif: kamu sudah membuka ${jumlahLencana} dari 7 lencana TKJ.`;
-        heroBubble.textContent = `"Hai ${currentUser.nama.split(' ')[0]}! Siap lanjut belajar TKJ hari ini?"`;
-        btnNavLogin.textContent = `👤 ${currentUser.nama.split(' ')[0]}`;
-        btnBannerAction.textContent = 'Ganti Akun';
-        if (!komenNama.value) komenNama.value = currentUser.nama;
-        if (!komenKelas.value) komenKelas.value = currentUser.kelas;
+        if (greetEl) greetEl.textContent = `Halo, ${currentUser.nama} (${currentUser.kelas})! ✨`;
+        if (subEl) subEl.textContent = `Halaman terpersonalisasi aktif • ${jumlahLencana} dari 7 lencana terbuka.`;
+        if (heroKicker) heroKicker.textContent = `RUANG BELAJAR ${currentUser.kelas.toUpperCase()} • ${currentGender === 'cowo' ? 'TEMA BIRU' : 'TEMA PINK'}`;
+        if (heroBubble) heroBubble.textContent = `"Hai ${currentUser.nama.split(' ')[0]}! Siap belajar TKJ hari ini?"`;
+        if (btnNavLogin) btnNavLogin.textContent = `👤 ${currentUser.nama.split(' ')[0]}`;
+        if (komenNama) komenNama.value = currentUser.nama;
+        if (komenKelas) komenKelas.value = currentUser.kelas;
       } else {
-        greetEl.textContent = 'Halo, Pengunjung TKJ!';
-        subEl.textContent = 'Login dulu biar progres kuis, lencana, dan sapaan belajarmu dipersonalisasi otomatis.';
-        heroBubble.textContent = currentGender === 'cowo'
-          ? '"Halo! Mode Cowok biru-cream aktif! Siap gas belajar TKJ?"'
-          : '"Hiii! Siap belajar di TKJ Learning Platform?"';
-        btnNavLogin.textContent = '🔐 Login';
-        btnBannerAction.textContent = 'Masuk Akun';
+        if (greetEl) greetEl.textContent = 'Halo, Pengunjung TKJ!';
+        if (subEl) subEl.textContent = 'Progres kuis, lencana, dan komentar tersimpan otomatis di browser ini.';
+        if (heroKicker) heroKicker.textContent = `PLATFORM PEMBELAJARAN INTERAKTIF TKJ • ${currentGender === 'cowo' ? 'TEMA BIRU' : 'TEMA PINK'}`;
+        if (heroBubble) heroBubble.textContent = '"Hiii! Siap belajar di TKJ Learning Platform?"';
+        if (btnNavLogin) btnNavLogin.textContent = '🔐 Login';
       }
     }
 
@@ -1458,8 +1591,8 @@
       const isCowo = currentGender === 'cowo';
       const hoodieFill = isCowo ? '#DBEAFE' : '#FFD6E5';
       const earAccent = isCowo ? '#BFDBFE' : '#FFD6E5';
-      const cheekFill = isCowo ? '#60A5FA' : '#FF8FB7';
-      const noseFill = isCowo ? '#3B82F6' : '#FF8FB7';
+      const cheekFill = isCowo ? '#60A5FA' : '#FF6FA5';
+      const noseFill = isCowo ? '#2F7CF6' : '#FF6FA5';
       const mouthAccent = isCowo ? '#93C5FD' : '#FF8FB7';
 
       let eyesSVG = '';
@@ -1825,6 +1958,7 @@
 
     function renderDaftarBab() {
       const grid = document.getElementById('chaptersGrid');
+      if (!grid) return;
       grid.innerHTML = '';
 
       const cocok = daftarBab.map((item, idx) => ({ item, idx })).filter(({ item }) => {
@@ -1872,7 +2006,9 @@
 
     function renderMateri() {
       const data = daftarBab[babAktif];
-      document.getElementById('readerBadge').textContent = `${data.bab.toUpperCase()} • MATERI & TIPS`;
+      const badge = document.getElementById('readerBadge');
+      if (!badge) return;
+      badge.textContent = `${data.bab.toUpperCase()} • MATERI & TIPS`;
       document.getElementById('readerTitle').textContent = data.judul;
       document.getElementById('readerSummary').innerHTML = data.ringkasan;
 
@@ -1908,6 +2044,7 @@
       const badge = document.getElementById('interBadge');
       const title = document.getElementById('interTitle');
       const box = document.getElementById('interactiveContent');
+      if (!box) return;
 
       if (babAktif === 0) {
         badge.textContent = 'MATERI 1 • TANPA PRAKTIK';
@@ -1955,7 +2092,7 @@
           </div>
           <div id="hasilSimulasi" style="text-align:center; font-weight:700; margin-top:14px; font-size:0.96rem;"></div>
           <div class="lan-tester">
-            <div style="font-weight:800; font-size:1.02rem; color:var(--matcha-dark);">
+            <div style="font-weight:800; font-size:1.02rem; color:var(--accent-dark);">
               📟 Indikator Lampu LAN Tester (Pin 1 – 8)
             </div>
             <div style="font-size:0.84rem; font-weight:600; color:var(--text-dark); margin-top:3px;" id="testerSubtext">
@@ -1981,7 +2118,7 @@
             <div class="pancake-plate">
               <div>
                 <div style="display:flex; justify-content:space-between; align-items:center;">
-                  <strong style="color:var(--matcha-dark);">🍽️ Piring OSI Pancake</strong>
+                  <strong style="color:var(--accent-dark);">🍽️ Piring OSI Pancake</strong>
                   <button class="btn-matcha" style="padding:5px 11px; font-size:0.8rem;" onclick="initPancakeGame()">Reset</button>
                 </div>
                 <div class="stack-list" id="pancakeStack"></div>
@@ -2052,7 +2189,7 @@
           if (item.id === target.id) {
             btn.classList.add('correct');
             tebakSkor++;
-            fbEl.style.color = '#4E7A4B';
+            fbEl.style.color = '#166534';
             fbEl.textContent = `✅ Benar! Itu ${target.nama} — ${target.fungsi}`;
           } else {
             btn.classList.add('wrong');
@@ -2200,7 +2337,7 @@
       const benar = slotTerisi.every((item, idx) => item.id === target[idx].id);
 
       if (benar) {
-        hasilEl.style.color = '#4E7A4B';
+        hasilEl.style.color = '#166534';
         if (modeKabel === 'straight') {
           hasilEl.textContent = '🎉 Yay! Kabel Straight (T568B) ter-crimping sempurna! Lampu LAN Tester menyala 1–8.';
           testerText.textContent = 'Status LAN Tester: PASS (1-2-3-4-5-6-7-8 menyala berurutan)';
@@ -2277,7 +2414,7 @@
         stack.appendChild(disc);
 
         if (tumpukanPancake.length === urutanOsiBenar.length) {
-          status.style.color = '#4E7A4B';
+          status.style.color = '#166534';
           status.textContent = '🎉 Yummy! 7 lapisan OSI Pancake tersusun sempurna dari bawah ke atas!';
           lencanaTerbuka[6] = true;
           simpanState();
@@ -2285,7 +2422,7 @@
           updatePersonalisasi();
           luncurkanKonfeti();
         } else {
-          status.style.color = '#4E7A4B';
+          status.style.color = '#166534';
           status.textContent = `✅ Pas! Lanjut ke lapisan berikutnya (${tumpukanPancake.length + 1}/7)...`;
         }
       } else {
@@ -2324,7 +2461,9 @@
       sudahMenjawab = false;
       const babData = daftarBab[babAktif];
       const totalSoal = babData.kuis.length;
-      document.getElementById('quizBadge').textContent = `KUIS 5 SOAL • ${babData.bab.toUpperCase()}`;
+      const badge = document.getElementById('quizBadge');
+      if (!badge) return;
+      badge.textContent = `KUIS 5 SOAL • ${babData.bab.toUpperCase()}`;
 
       if (indexSoal >= totalSoal) {
         const nilai = Math.round((skorSementara / totalSoal) * 100);
@@ -2420,6 +2559,7 @@
       ];
 
       const grid = document.getElementById('badgesGrid');
+      if (!grid) return;
       grid.innerHTML = '';
       let jumlahTerbuka = 0;
 
@@ -2526,8 +2666,8 @@
 
     function luncurkanKonfeti() {
       const colors = currentGender === 'cowo'
-        ? ['#3B82F6', '#0284C7', '#DBEAFE', '#FDE047']
-        : ['#FF8FB7', '#88B884', '#FFD6E5', '#FDE047'];
+        ? ['#2F7CF6', '#0284C7', '#DBEAFE', '#FDE047']
+        : ['#FF6FA5', '#7FB37B', '#FFD1E3', '#FDE047'];
       for (let i = 0; i < 36; i++) {
         const c = document.createElement('div');
         c.className = 'confetti';
@@ -2540,8 +2680,6 @@
     }
 
     setGenderTheme(currentGender);
-    document.getElementById('heroMascotSlot').innerHTML = renderBunbyteSVG('normal', 165);
-    document.getElementById('cornerMascotSlot').innerHTML = renderBunbyteSVG('normal', 48);
     renderDaftarBab();
     renderMateri();
     renderAktivitasBab();
