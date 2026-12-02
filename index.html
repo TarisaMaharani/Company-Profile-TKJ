@@ -46,11 +46,7 @@
       --text-muted: #516680;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -60,31 +56,16 @@
       overflow-x: hidden;
       scroll-behavior: smooth;
       transition: background 0.3s ease, color 0.25s ease;
-      -webkit-font-smoothing: antialiased;
     }
 
-    h1, h2, h3, .brand-title {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-weight: 800;
-      letter-spacing: -0.025em;
-    }
+    h1, h2, h3 { font-weight: 800; letter-spacing: -0.025em; }
+    .mono-label, .hero-tag, .bab-tag, .brand-pill { font-family: 'JetBrains Mono', monospace; letter-spacing: 0.04em; }
 
-    .mono-label, .hero-tag, .bab-tag, .brand-pill {
-      font-family: 'JetBrains Mono', monospace;
-      letter-spacing: 0.04em;
-    }
-
-    /* Logo Brand */
-    .school-brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-    }
+    .school-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
 
     .school-logo-box {
-      width: 42px;
-      height: 42px;
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
       background: var(--white);
       border: 2.5px solid var(--accent-main);
@@ -93,37 +74,13 @@
       justify-content: center;
       overflow: hidden;
       flex-shrink: 0;
-      box-shadow: 0 3px 10px var(--accent-shadow);
     }
 
-    .school-logo-img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+    .school-logo-img { width: 100%; height: 100%; display: block; }
+    .school-brand-text { display: flex; flex-direction: column; line-height: 1.15; }
+    .school-brand-title { font-weight: 800; font-size: 0.92rem; color: var(--text-dark); }
+    .school-brand-sub { font-size: 0.76rem; font-weight: 700; color: var(--accent-dark); margin-top: 2px; }
 
-    .school-brand-text {
-      display: flex;
-      flex-direction: column;
-      line-height: 1.15;
-    }
-
-    .school-brand-title {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-weight: 800;
-      font-size: 0.92rem;
-      color: var(--text-dark);
-    }
-
-    .school-brand-sub {
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: var(--accent-dark);
-      margin-top: 2px;
-    }
-
-    /* Halaman Login Awal */
     .login-gate {
       min-height: 100vh;
       display: flex;
@@ -133,9 +90,7 @@
       background: radial-gradient(circle at top, var(--accent-soft), var(--bg-cream) 65%);
     }
 
-    .login-gate.hidden {
-      display: none;
-    }
+    .login-gate.hidden { display: none; }
 
     .login-gate-card {
       width: 100%;
@@ -147,15 +102,9 @@
       box-shadow: 0 18px 42px var(--accent-shadow);
     }
 
-    .app-shell {
-      display: block;
-    }
+    .app-shell { display: block; }
+    .app-shell.locked { display: none; }
 
-    .app-shell.locked {
-      display: none;
-    }
-
-    /* Navbar */
     header {
       position: sticky;
       top: 0;
@@ -163,7 +112,6 @@
       background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(12px);
       border-bottom: 2.5px solid var(--accent-soft);
-      box-shadow: 0 4px 16px rgba(43, 24, 34, 0.05);
     }
 
     .nav-wrap {
@@ -188,45 +136,24 @@
       white-space: nowrap;
     }
 
-    .nav-center {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 4px;
-      flex-wrap: nowrap;
-      overflow-x: auto;
-      scrollbar-width: none;
-      padding: 2px;
-    }
-
-    .nav-links::-webkit-scrollbar {
-      display: none;
-    }
+    .nav-center { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: center; }
+    .nav-links { display: flex; gap: 4px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding: 2px; }
+    .nav-links::-webkit-scrollbar { display: none; }
 
     .nav-btn {
       background: transparent;
       border: none;
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: inherit;
       font-weight: 700;
       font-size: 0.84rem;
       color: var(--text-dark);
       padding: 6px 11px;
       border-radius: 999px;
       cursor: pointer;
-      transition: all 0.2s ease;
       white-space: nowrap;
     }
 
-    .nav-btn:hover, .nav-btn.active {
-      background: var(--accent-soft);
-      color: var(--accent-dark);
-    }
+    .nav-btn:hover, .nav-btn.active { background: var(--accent-soft); color: var(--accent-dark); }
 
     .gender-switch {
       display: inline-flex;
@@ -242,27 +169,22 @@
     .gender-btn {
       border: none;
       background: transparent;
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: inherit;
       font-weight: 800;
       font-size: 0.78rem;
       padding: 4px 10px;
       border-radius: 999px;
       cursor: pointer;
       color: var(--text-muted);
-      transition: all 0.2s ease;
     }
 
-    .gender-btn.active {
-      background: var(--accent-main);
-      color: var(--white);
-      box-shadow: 0 2px 6px var(--accent-shadow);
-    }
+    .gender-btn.active { background: var(--accent-main); color: var(--white); }
 
     .btn-login-nav {
       background: var(--accent-tint-bg);
       color: var(--accent-dark);
       border: 1.5px solid var(--accent-soft);
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: inherit;
       font-weight: 800;
       font-size: 0.8rem;
       padding: 6px 12px;
@@ -271,39 +193,13 @@
       white-space: nowrap;
     }
 
-    .btn-login-nav:hover {
-      background: var(--accent-soft);
-    }
-
-    /* Hero Banner */
     .hero-banner {
       position: relative;
       overflow: hidden;
       background: linear-gradient(135deg, var(--hero-bg-1) 0%, var(--hero-bg-2) 100%);
       color: var(--hero-text);
-      padding: 54px 20px 58px;
+      padding: 50px 20px 54px;
       border-bottom: 4px solid var(--accent-main);
-    }
-
-    .hero-decor-circle {
-      position: absolute;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.05);
-      pointer-events: none;
-    }
-
-    .hero-decor-1 {
-      width: 240px;
-      height: 240px;
-      top: -60px;
-      right: -50px;
-    }
-
-    .hero-decor-2 {
-      width: 140px;
-      height: 140px;
-      bottom: -40px;
-      left: 8%;
     }
 
     .hero-inner {
@@ -319,7 +215,6 @@
 
     .hero-kicker {
       display: inline-block;
-      font-family: 'JetBrains Mono', monospace;
       font-size: 0.72rem;
       font-weight: 700;
       text-transform: uppercase;
@@ -328,81 +223,39 @@
       border: 1px solid rgba(255, 255, 255, 0.16);
       padding: 6px 14px;
       border-radius: 999px;
-      margin-bottom: 16px;
-    }
-
-    .hero-banner h1 {
-      font-size: 2.35rem;
-      line-height: 1.14;
-      color: var(--hero-text);
       margin-bottom: 14px;
     }
 
-    .hero-highlight {
-      color: var(--accent-main);
-      display: block;
-      margin-top: 4px;
-    }
-
-    .hero-banner p {
-      font-size: 1rem;
-      font-weight: 500;
-      line-height: 1.65;
-      color: var(--hero-sub);
-      max-width: 560px;
-      margin-bottom: 24px;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      max-width: 290px;
-    }
+    .hero-banner h1 { font-size: 2.3rem; line-height: 1.14; margin-bottom: 12px; }
+    .hero-highlight { color: var(--accent-main); display: block; margin-top: 4px; }
+    .hero-banner p { font-size: 1rem; line-height: 1.65; color: var(--hero-sub); max-width: 560px; margin-bottom: 22px; }
+    .hero-actions { display: flex; flex-direction: column; gap: 10px; max-width: 290px; }
 
     .btn-hero-primary {
       background: var(--accent-main);
       color: var(--white);
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: inherit;
       font-weight: 800;
       font-size: 0.95rem;
-      padding: 13px 20px;
+      padding: 12px 20px;
       border: none;
       border-radius: 14px;
       cursor: pointer;
-      box-shadow: 0 8px 20px var(--accent-shadow-btn);
-      transition: all 0.18s ease;
-      text-align: center;
-    }
-
-    .btn-hero-primary:hover {
-      background: var(--accent-dark);
-      transform: translateY(-2px);
     }
 
     .btn-hero-secondary {
       background: rgba(255, 255, 255, 0.08);
       color: var(--hero-text);
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: inherit;
       font-weight: 700;
       font-size: 0.9rem;
       padding: 11px 20px;
       border: 1.5px solid rgba(255, 255, 255, 0.24);
       border-radius: 14px;
       cursor: pointer;
-      transition: all 0.18s ease;
-      text-align: center;
     }
 
-    .btn-hero-secondary:hover {
-      background: rgba(255, 255, 255, 0.15);
-    }
-
-    main {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 24px 16px 64px;
-    }
+    main { max-width: 1120px; margin: 0 auto; padding: 24px 16px 64px; }
 
     .personal-banner {
       background: var(--white);
@@ -415,15 +268,9 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 12px;
-      box-shadow: 0 8px 20px var(--accent-shadow);
     }
 
-    .personal-stats {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
+    .personal-stats { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 
     .stat-chip {
       background: var(--accent-tint-bg);
@@ -451,7 +298,7 @@
     .btn-accent {
       background: var(--accent-main);
       color: var(--white);
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: inherit;
       font-weight: 800;
       font-size: 0.94rem;
       padding: 10px 20px;
@@ -459,44 +306,23 @@
       border-radius: 16px;
       cursor: pointer;
       box-shadow: 0 4px 0 var(--accent-dark);
-      transition: all 0.15s ease;
-    }
-
-    .btn-accent:hover {
-      background: var(--accent-dark);
-      transform: translateY(-2px);
-    }
-
-    .btn-accent:active {
-      transform: translateY(3px);
-      box-shadow: 0 2px 0 var(--accent-dark);
     }
 
     .btn-matcha {
       background: var(--accent-tint-bg);
       color: var(--accent-dark);
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: inherit;
       font-weight: 700;
       font-size: 0.88rem;
       padding: 9px 15px;
       border: 2px solid var(--accent-soft);
       border-radius: 15px;
       cursor: pointer;
-      transition: all 0.15s ease;
     }
 
-    .btn-matcha:hover, .btn-matcha.active-mode {
-      background: var(--accent-main);
-      border-color: var(--accent-main);
-      color: var(--white);
-    }
+    .btn-matcha.active-mode { background: var(--accent-main); border-color: var(--accent-main); color: var(--white); }
 
-    .mascot-stage {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-    }
+    .mascot-stage { display: flex; flex-direction: column; align-items: center; text-align: center; }
 
     .speech-bubble {
       background: var(--white);
@@ -507,48 +333,15 @@
       font-size: 0.86rem;
       color: var(--text-dark);
       margin-bottom: 10px;
-      position: relative;
-      box-shadow: 0 6px 16px var(--accent-glow);
       max-width: 260px;
     }
 
-    .speech-bubble::after {
-      content: '';
-      position: absolute;
-      bottom: -11px;
-      left: 50%;
-      transform: translateX(-50%);
-      border-width: 11px 10px 0;
-      border-style: solid;
-      border-color: var(--accent-main) transparent transparent;
-    }
+    .bunbyte-float { animation: floatBunny 3s ease-in-out infinite; cursor: pointer; }
+    @keyframes floatBunny { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
 
-    .bunbyte-float {
-      animation: floatBunny 3s ease-in-out infinite;
-      cursor: pointer;
-    }
-
-    @keyframes floatBunny {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-8px); }
-    }
-
-    .sec-head {
-      text-align: center;
-      margin-bottom: 20px;
-    }
-
-    .sec-head h2 {
-      font-size: 1.85rem;
-      color: var(--accent-dark);
-      margin-bottom: 6px;
-    }
-
-    .sec-head p {
-      color: var(--text-muted);
-      font-weight: 600;
-      font-size: 0.94rem;
-    }
+    .sec-head { text-align: center; margin-bottom: 20px; }
+    .sec-head h2 { font-size: 1.85rem; color: var(--accent-dark); margin-bottom: 6px; }
+    .sec-head p { color: var(--text-muted); font-weight: 600; font-size: 0.94rem; }
 
     .search-bar-wrap {
       max-width: 560px;
@@ -560,27 +353,11 @@
       border: 2.5px solid var(--accent-soft);
       border-radius: 18px;
       padding: 6px 12px;
-      box-shadow: 0 6px 16px var(--accent-shadow);
     }
 
-    .search-input {
-      flex: 1;
-      border: none;
-      outline: none;
-      background: transparent;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-weight: 600;
-      font-size: 0.92rem;
-      color: var(--text-dark);
-      padding: 6px 4px;
-    }
+    .search-input { flex: 1; border: none; outline: none; background: transparent; font-family: inherit; font-weight: 600; font-size: 0.92rem; color: var(--text-dark); padding: 6px 4px; }
 
-    .chapters-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
-      gap: 14px;
-      margin-bottom: 28px;
-    }
+    .chapters-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 14px; margin-bottom: 28px; }
 
     .chapter-card {
       background: var(--white);
@@ -588,362 +365,57 @@
       border-radius: 22px;
       padding: 18px;
       cursor: pointer;
-      transition: all 0.22s ease;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      box-shadow: 0 8px 20px rgba(43, 24, 34, 0.05);
-    }
-
-    .chapter-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--accent-main);
-    }
-
-    .chapter-card.active {
-      background: var(--accent-tint-bg);
-      border-color: var(--accent-dark);
-      box-shadow: 0 10px 24px var(--accent-shadow);
-    }
-
-    .bab-tag {
-      display: inline-block;
-      background: var(--accent-tint-bg);
-      color: var(--accent-dark);
-      border: 1px solid var(--accent-soft);
-      font-weight: 700;
-      font-size: 0.7rem;
-      padding: 4px 11px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-      width: fit-content;
-    }
-
-    .chapter-card h3 {
-      font-size: 1.08rem;
-      color: var(--text-dark);
-      margin-bottom: 7px;
-    }
-
-    .chapter-card p {
-      font-size: 0.85rem;
-      font-weight: 500;
-      color: var(--text-muted);
-      line-height: 1.5;
-      margin-bottom: 12px;
-    }
-
-    .chapter-link {
-      font-size: 0.82rem;
-      font-weight: 800;
-      color: var(--accent-dark);
-    }
-
-    .panel-box {
-      background: var(--white);
-      border: 3px solid var(--accent-soft);
-      border-radius: 28px;
-      padding: 26px;
-      box-shadow: 0 12px 28px var(--accent-shadow);
-      margin-bottom: 30px;
-    }
-
-    .panel-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      padding-bottom: 14px;
-      border-bottom: 2px dashed var(--accent-soft);
-      margin-bottom: 18px;
-    }
-
-    .panel-box h2 {
-      font-size: 1.65rem;
-      color: var(--accent-dark);
-      margin-bottom: 10px;
-    }
-
-    .materi-summary {
-      background: var(--cream-soft);
-      border-left: 5px solid var(--accent-main);
-      padding: 14px 18px;
-      border-radius: 14px;
-      line-height: 1.65;
-      margin-bottom: 16px;
-      font-weight: 500;
-    }
-
-    .materi-points {
-      margin: 0 0 20px 20px;
-      line-height: 1.72;
-      font-weight: 500;
-    }
-
-    .materi-points li {
-      margin-bottom: 7px;
-    }
-
-    code {
-      font-family: 'JetBrains Mono', monospace;
-      background: var(--accent-tint-bg);
-      color: var(--accent-dark);
-      padding: 2px 6px;
-      border-radius: 6px;
-      font-weight: 700;
-      font-size: 0.86em;
-    }
-
-    .hw-gallery {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
-      gap: 12px;
-      margin: 14px 0 22px;
-    }
-
-    .hw-card {
-      background: var(--bg-cream);
-      border: 2px solid var(--accent-soft);
-      border-radius: 18px;
-      padding: 12px;
-      text-align: center;
-    }
-
-    .hw-card h4 {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-weight: 800;
-      color: var(--accent-dark);
-      font-size: 0.95rem;
-      margin: 6px 0 3px;
-    }
-
-    .hw-card p {
-      font-size: 0.78rem;
-      font-weight: 500;
-      color: var(--text-muted);
-      line-height: 1.4;
-    }
-
-    .bunbyte-tip-bar {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      background: var(--accent-tint-bg);
-      border: 2px solid var(--accent-soft);
-      border-radius: 22px;
-      padding: 14px 18px;
-      margin-top: 10px;
-    }
-
-    .bunbyte-tip-bar strong {
-      color: var(--accent-dark);
-      display: block;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-weight: 800;
-      font-size: 0.96rem;
-      margin-bottom: 2px;
-    }
-
-    .bunbyte-tip-bar span {
-      font-size: 0.9rem;
-      color: var(--text-dark);
-      font-weight: 600;
-    }
-
-    .tebak-box {
-      display: grid;
-      grid-template-columns: 0.9fr 1.1fr;
-      gap: 22px;
-      align-items: center;
-      background: var(--bg-cream);
-      border: 2.5px solid var(--accent-soft);
-      border-radius: 22px;
-      padding: 20px;
-      margin-top: 14px;
-    }
-
-    .tebak-img-frame {
-      background: var(--white);
-      border: 2px dashed var(--accent-main);
-      border-radius: 18px;
-      padding: 16px;
-      text-align: center;
-    }
-
-    .pancake-arena {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 22px;
-      align-items: start;
-      margin-top: 14px;
-    }
-
-    .pancake-pool {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .pancake-choice {
-      background: var(--cream-soft);
-      border: 2px solid var(--accent-main);
-      border-radius: 15px;
-      padding: 10px 14px;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-weight: 700;
-      font-size: 0.9rem;
-      color: var(--text-dark);
-      cursor: pointer;
-      text-align: left;
-      transition: all 0.18s;
-    }
-
-    .pancake-choice:hover:not(:disabled) {
-      background: var(--accent-soft);
-      transform: translateX(3px);
-    }
-
-    .pancake-choice:disabled {
-      opacity: 0.4;
-      cursor: not-allowed;
-    }
-
-    .pancake-plate {
-      background: var(--cream-soft);
-      border: 2.5px solid var(--accent-main);
-      border-radius: 22px;
-      padding: 18px;
-      min-height: 360px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
     }
 
-    .stack-list {
-      display: flex;
-      flex-direction: column-reverse;
-      gap: 6px;
-      margin: 12px 0;
-    }
+    .chapter-card.active { background: var(--accent-tint-bg); border-color: var(--accent-dark); }
+    .bab-tag { display: inline-block; background: var(--accent-tint-bg); color: var(--accent-dark); border: 1px solid var(--accent-soft); font-weight: 700; font-size: 0.7rem; padding: 4px 11px; border-radius: 999px; margin-bottom: 10px; width: fit-content; }
+    .chapter-card h3 { font-size: 1.08rem; margin-bottom: 7px; }
+    .chapter-card p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 12px; }
+    .chapter-link { font-size: 0.82rem; font-weight: 800; color: var(--accent-dark); }
 
-    .pancake-layer {
-      background: linear-gradient(180deg, #FDE68A 0%, #F59E0B 100%);
-      color: #4A2C11;
-      border: 2px solid #B45309;
-      border-radius: 999px;
-      padding: 7px 14px;
-      text-align: center;
-      font-weight: 800;
-      font-size: 0.84rem;
-      box-shadow: 0 3px 0 rgba(180, 83, 9, 0.35);
-    }
+    .panel-box { background: var(--white); border: 3px solid var(--accent-soft); border-radius: 28px; padding: 26px; margin-bottom: 30px; }
+    .panel-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding-bottom: 14px; border-bottom: 2px dashed var(--accent-soft); margin-bottom: 18px; }
+    .panel-box h2 { font-size: 1.65rem; color: var(--accent-dark); margin-bottom: 10px; }
 
-    .pancake-layer.top-syrup {
-      background: linear-gradient(180deg, var(--accent-main) 0%, var(--accent-dark) 100%);
-      color: #FFFFFF;
-      border-color: var(--text-dark);
-    }
+    .materi-summary { background: var(--cream-soft); border-left: 5px solid var(--accent-main); padding: 14px 18px; border-radius: 14px; line-height: 1.65; margin-bottom: 16px; }
+    .materi-points { margin: 0 0 20px 20px; line-height: 1.72; }
+    .materi-points li { margin-bottom: 7px; }
 
-    .plate-base {
-      height: 14px;
-      background: var(--white);
-      border: 2.5px solid var(--accent-dark);
-      border-radius: 999px;
-      margin-top: 8px;
-    }
+    code { font-family: 'JetBrains Mono', monospace; background: var(--accent-tint-bg); color: var(--accent-dark); padding: 2px 6px; border-radius: 6px; font-weight: 700; font-size: 0.86em; }
 
-    .rj45-head {
-      background: var(--cream-soft);
-      border: 2.5px solid var(--accent-main);
-      border-radius: 22px;
-      padding: 18px 14px 14px;
-      margin: 16px 0;
-    }
+    .hw-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 12px; margin: 14px 0 22px; }
+    .hw-card { background: var(--bg-cream); border: 2px solid var(--accent-soft); border-radius: 18px; padding: 12px; text-align: center; }
+    .hw-card h4 { font-weight: 800; color: var(--accent-dark); font-size: 0.95rem; margin: 6px 0 3px; }
+    .hw-card p { font-size: 0.78rem; color: var(--text-muted); line-height: 1.4; }
 
-    .rj45-label {
-      text-align: center;
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: var(--accent-dark);
-      margin-bottom: 12px;
-    }
+    .bunbyte-tip-bar { display: flex; align-items: center; gap: 16px; background: var(--accent-tint-bg); border: 2px solid var(--accent-soft); border-radius: 22px; padding: 14px 18px; margin-top: 10px; }
+    .bunbyte-tip-bar strong { color: var(--accent-dark); display: block; font-weight: 800; font-size: 0.96rem; margin-bottom: 2px; }
 
-    .utp-slots {
-      display: grid;
-      grid-template-columns: repeat(8, 1fr);
-      gap: 8px;
-    }
+    .tebak-box { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 22px; align-items: center; background: var(--bg-cream); border: 2.5px solid var(--accent-soft); border-radius: 22px; padding: 20px; margin-top: 14px; }
+    .tebak-img-frame { background: var(--white); border: 2px dashed var(--accent-main); border-radius: 18px; padding: 16px; text-align: center; }
 
-    .slot {
-      background: var(--white);
-      border: 2px solid var(--accent-soft);
-      border-radius: 14px;
-      height: 100px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      padding: 8px 4px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-align: center;
-      cursor: pointer;
-      transition: transform 0.2s;
-    }
+    .pancake-arena { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: start; margin-top: 14px; }
+    .pancake-pool { display: flex; flex-direction: column; gap: 8px; }
+    .pancake-choice { background: var(--cream-soft); border: 2px solid var(--accent-main); border-radius: 15px; padding: 10px 14px; font-family: inherit; font-weight: 700; font-size: 0.9rem; color: var(--text-dark); cursor: pointer; text-align: left; }
+    .pancake-choice:disabled { opacity: 0.4; cursor: not-allowed; }
+    .pancake-plate { background: var(--cream-soft); border: 2.5px solid var(--accent-main); border-radius: 22px; padding: 18px; min-height: 360px; display: flex; flex-direction: column; justify-content: space-between; }
+    .stack-list { display: flex; flex-direction: column-reverse; gap: 6px; margin: 12px 0; }
+    .pancake-layer { background: linear-gradient(180deg, #FDE68A 0%, #F59E0B 100%); color: #4A2C11; border: 2px solid #B45309; border-radius: 999px; padding: 7px 14px; text-align: center; font-weight: 800; font-size: 0.84rem; }
+    .pancake-layer.top-syrup { background: linear-gradient(180deg, var(--accent-main) 0%, var(--accent-dark) 100%); color: #FFFFFF; border-color: var(--text-dark); }
+    .plate-base { height: 14px; background: var(--white); border: 2.5px solid var(--accent-dark); border-radius: 999px; margin-top: 8px; }
 
-    .slot:hover {
-      transform: translateY(-3px);
-    }
-
-    .wire-bar {
-      width: 20px;
-      height: 44px;
-      border-radius: 6px;
-      border: 1px solid rgba(74, 59, 66, 0.25);
-    }
-
-    .wire-palette {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
-      margin: 15px 0 18px;
-    }
-
-    .wire-btn {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      background: var(--bg-cream);
-      border: 2px solid var(--accent-soft);
-      padding: 7px 13px;
-      border-radius: 14px;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-weight: 700;
-      font-size: 0.84rem;
-      color: var(--text-dark);
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-
-    .wire-btn:hover:not(:disabled) {
-      background: var(--accent-tint-bg);
-      border-color: var(--accent-main);
-      transform: scale(1.04);
-    }
-
-    .wire-btn:disabled {
-      opacity: 0.4;
-      cursor: not-allowed;
-    }
-
-    .dot-color {
-      width: 15px;
-      height: 15px;
-      border-radius: 50%;
-      border: 1px solid rgba(0, 0, 0, 0.25);
-    }
+    .rj45-head { background: var(--cream-soft); border: 2.5px solid var(--accent-main); border-radius: 22px; padding: 18px 14px 14px; margin: 16px 0; }
+    .rj45-label { text-align: center; font-size: 0.84rem; font-weight: 700; color: var(--accent-dark); margin-bottom: 12px; }
+    .utp-slots { display: grid; grid-template-columns: repeat(8, 1fr); gap: 8px; }
+    .slot { background: var(--white); border: 2px solid var(--accent-soft); border-radius: 14px; height: 100px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 8px 4px; font-size: 0.72rem; font-weight: 700; text-align: center; cursor: pointer; }
+    .wire-bar { width: 20px; height: 44px; border-radius: 6px; border: 1px solid rgba(74, 59, 66, 0.25); }
+    .wire-palette { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 15px 0 18px; }
+    .wire-btn { display: flex; align-items: center; gap: 7px; background: var(--bg-cream); border: 2px solid var(--accent-soft); padding: 7px 13px; border-radius: 14px; font-family: inherit; font-weight: 700; font-size: 0.84rem; color: var(--text-dark); cursor: pointer; }
+    .wire-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .dot-color { width: 15px; height: 15px; border-radius: 50%; border: 1px solid rgba(0, 0, 0, 0.25); }
 
     .c-putih-oranye { background: repeating-linear-gradient(45deg, #ffffff, #ffffff 4px, #f97316 4px, #f97316 8px); }
     .c-oranye       { background: #f97316; }
@@ -954,297 +426,36 @@
     .c-putih-coklat { background: repeating-linear-gradient(45deg, #ffffff, #ffffff 4px, #78350f 4px, #78350f 8px); }
     .c-coklat       { background: #78350f; }
 
-    .lan-tester {
-      background: var(--accent-tint-bg);
-      border: 2.5px solid var(--accent-soft);
-      border-radius: 20px;
-      padding: 15px;
-      margin-top: 16px;
-      text-align: center;
-    }
+    .lan-tester { background: var(--accent-tint-bg); border: 2.5px solid var(--accent-soft); border-radius: 20px; padding: 15px; margin-top: 16px; text-align: center; }
+    .led-row { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 10px; }
+    .led-item { display: flex; flex-direction: column; align-items: center; gap: 4px; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; font-weight: 700; color: var(--accent-dark); }
+    .led-bulb { width: 18px; height: 18px; border-radius: 50%; background: var(--white); border: 2px solid var(--accent-main); }
+    .led-bulb.on { background: #22c55e; box-shadow: 0 0 12px #22c55e; border-color: #15803d; }
 
-    .led-row {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-top: 10px;
-    }
+    .quiz-layout { display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 24px; align-items: center; }
+    .quiz-question { font-size: 1.15rem; font-weight: 800; margin-bottom: 15px; line-height: 1.45; }
+    .options-list { display: grid; gap: 10px; margin-bottom: 15px; }
+    .opt-btn { background: var(--bg-cream); border: 2.5px solid var(--accent-soft); border-radius: 15px; padding: 12px 16px; text-align: left; font-family: inherit; font-weight: 700; font-size: 0.94rem; color: var(--text-dark); cursor: pointer; }
+    .opt-btn.correct { background: #DCFCE7; border-color: #22C55E; color: #166534; }
+    .opt-btn.wrong { background: #FFE4EC; border-color: var(--accent-dark); color: #9F1239; }
 
-    .led-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--accent-dark);
-    }
+    .badges-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 14px; margin-top: 16px; }
+    .badge-item { background: var(--cream-soft); border: 2px dashed var(--accent-main); border-radius: 20px; padding: 16px; text-align: center; opacity: 0.68; }
+    .badge-item.unlocked { background: var(--accent-tint-bg); border: 2.5px solid var(--accent-main); opacity: 1; }
+    .badge-icon { font-size: 2rem; margin-bottom: 6px; }
 
-    .led-bulb {
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      background: var(--white);
-      border: 2px solid var(--accent-main);
-      transition: all 0.2s;
-    }
+    .comment-form { display: grid; gap: 10px; margin-bottom: 18px; }
+    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .field-input, .field-textarea { width: 100%; background: var(--bg-cream); border: 2px solid var(--accent-soft); border-radius: 14px; padding: 10px 13px; font-family: inherit; font-weight: 600; font-size: 0.9rem; color: var(--text-dark); outline: none; }
+    .comment-list { display: grid; gap: 10px; margin-top: 14px; }
+    .comment-card { background: var(--cream-soft); border: 2px solid var(--accent-soft); border-radius: 18px; padding: 14px 16px; }
+    .comment-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+    .comment-author { font-weight: 800; font-size: 0.92rem; color: var(--accent-dark); }
+    .comment-time { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--text-muted); }
 
-    .led-bulb.on {
-      background: #22c55e;
-      box-shadow: 0 0 12px #22c55e;
-      border-color: #15803d;
-    }
-
-    .quiz-layout {
-      display: grid;
-      grid-template-columns: 1.3fr 0.7fr;
-      gap: 24px;
-      align-items: center;
-    }
-
-    .quiz-question {
-      font-size: 1.15rem;
-      font-weight: 800;
-      margin-bottom: 15px;
-      color: var(--text-dark);
-      line-height: 1.45;
-    }
-
-    .options-list {
-      display: grid;
-      gap: 10px;
-      margin-bottom: 15px;
-    }
-
-    .opt-btn {
-      background: var(--bg-cream);
-      border: 2.5px solid var(--accent-soft);
-      border-radius: 15px;
-      padding: 12px 16px;
-      text-align: left;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-weight: 700;
-      font-size: 0.94rem;
-      color: var(--text-dark);
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-
-    .opt-btn:hover:not(:disabled) {
-      background: var(--accent-tint-bg);
-      border-color: var(--accent-main);
-    }
-
-    .opt-btn.correct {
-      background: #DCFCE7;
-      border-color: #22C55E;
-      color: #166534;
-    }
-
-    .opt-btn.wrong {
-      background: #FFE4EC;
-      border-color: var(--accent-dark);
-      color: #9F1239;
-    }
-
-    .badges-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
-      gap: 14px;
-      margin-top: 16px;
-    }
-
-    .badge-item {
-      background: var(--cream-soft);
-      border: 2px dashed var(--accent-main);
-      border-radius: 20px;
-      padding: 16px;
-      text-align: center;
-      opacity: 0.68;
-      transition: all 0.25s;
-    }
-
-    .badge-item.unlocked {
-      background: var(--accent-tint-bg);
-      border: 2.5px solid var(--accent-main);
-      opacity: 1;
-      transform: translateY(-2px);
-    }
-
-    .badge-icon {
-      font-size: 2rem;
-      margin-bottom: 6px;
-    }
-
-    .comment-form {
-      display: grid;
-      gap: 10px;
-      margin-bottom: 18px;
-    }
-
-    .form-row-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .field-input, .field-textarea {
-      width: 100%;
-      background: var(--bg-cream);
-      border: 2px solid var(--accent-soft);
-      border-radius: 14px;
-      padding: 10px 13px;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-weight: 600;
-      font-size: 0.9rem;
-      color: var(--text-dark);
-      outline: none;
-    }
-
-    .field-input:focus, .field-textarea:focus {
-      border-color: var(--accent-main);
-      background: var(--white);
-    }
-
-    .comment-list {
-      display: grid;
-      gap: 10px;
-      margin-top: 14px;
-    }
-
-    .comment-card {
-      background: var(--cream-soft);
-      border: 2px solid var(--accent-soft);
-      border-radius: 18px;
-      padding: 14px 16px;
-    }
-
-    .comment-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 6px;
-    }
-
-    .comment-author {
-      font-weight: 800;
-      font-size: 0.92rem;
-      color: var(--accent-dark);
-    }
-
-    .comment-time {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
-      color: var(--text-muted);
-    }
-
-    .comment-body {
-      font-size: 0.9rem;
-      font-weight: 500;
-      line-height: 1.5;
-      color: var(--text-dark);
-    }
-
-    /* Footer paling bawah */
-    .site-footer {
-      background: linear-gradient(135deg, var(--hero-bg-1) 0%, var(--hero-bg-2) 100%);
-      color: var(--hero-text);
-      border-top: 4px solid var(--accent-main);
-      padding: 28px 18px;
-      text-align: center;
-    }
-
-    .footer-inner {
-      max-width: 1120px;
-      margin: 0 auto;
-    }
-
-    .footer-title {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-weight: 800;
-      font-size: 1.05rem;
-      margin-bottom: 6px;
-    }
-
-    .footer-major {
-      font-size: 0.92rem;
-      font-weight: 700;
-      color: var(--accent-main);
-      margin-bottom: 6px;
-    }
-
-    .footer-copy {
-      font-size: 0.82rem;
-      color: var(--hero-sub);
-      opacity: 0.9;
-    }
-
-    .corner-buddy {
-      position: fixed;
-      right: 14px;
-      bottom: 14px;
-      z-index: 60;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      pointer-events: none;
-    }
-
-    .corner-bubble {
-      pointer-events: auto;
-      background: var(--white);
-      border: 2px solid var(--accent-main);
-      color: var(--text-dark);
-      font-size: 0.76rem;
-      font-weight: 700;
-      padding: 6px 11px;
-      border-radius: 15px;
-      margin-bottom: 6px;
-      box-shadow: 0 6px 16px rgba(43, 24, 34, 0.12);
-      max-width: 175px;
-      text-align: center;
-      line-height: 1.3;
-    }
-
-    .corner-avatar {
-      pointer-events: auto;
-      background: var(--white);
-      border: 3px solid var(--accent-main);
-      border-radius: 50%;
-      width: 62px;
-      height: 62px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 8px 20px var(--accent-shadow-btn);
-      cursor: pointer;
-      transition: transform 0.2s;
-    }
-
-    .corner-avatar:hover {
-      transform: scale(1.06);
-    }
-
-    .confetti {
-      position: fixed;
-      width: 10px;
-      height: 10px;
-      top: -10px;
-      z-index: 100;
-      border-radius: 3px;
-      animation: fallConfetti 2.8s linear forwards;
-    }
-
-    @keyframes fallConfetti {
-      to {
-        transform: translateY(105vh) rotate(720deg);
-        opacity: 0;
-      }
-    }
+    .site-footer { background: linear-gradient(135deg, var(--hero-bg-1) 0%, var(--hero-bg-2) 100%); color: var(--hero-text); border-top: 4px solid var(--accent-main); padding: 28px 18px; text-align: center; }
+    .footer-title { font-weight: 800; font-size: 1.05rem; margin-bottom: 6px; }
+    .footer-major { font-size: 0.92rem; font-weight: 700; color: var(--accent-main); }
 
     @media (max-width: 820px) {
       .hero-inner, .quiz-layout, .tebak-box, .pancake-arena, .form-row-2 { grid-template-columns: 1fr; }
@@ -1271,7 +482,13 @@
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:14px;">
         <div class="school-brand">
           <div class="school-logo-box">
-            <img src="logo-smkba.png" alt="Logo SMK Banjar Asri" class="school-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <img
+              src="IMG-20261007-WA0030(1).jpg"
+              alt="Logo Teknik Komputer dan Jaringan SMK Banjar Asri Cimaung"
+              class="school-logo-img"
+              style="object-fit: contain; padding: 3px;"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
             <span style="display:none; font-weight:800; font-size:0.78rem; color:var(--accent-dark);">TKJ</span>
           </div>
           <div class="school-brand-text">
@@ -1280,7 +497,7 @@
           </div>
         </div>
 
-        <div class="gender-switch" role="group" aria-label="Pilih tema pink atau biru">
+        <div class="gender-switch">
           <button class="gender-btn active" id="gateBtnCewe" onclick="setGenderTheme('cewe')">♀ Pink</button>
           <button class="gender-btn" id="gateBtnCowo" onclick="setGenderTheme('cowo')">♂ Biru</button>
         </div>
@@ -1312,7 +529,13 @@
       <div class="nav-wrap">
         <a href="#" class="school-brand" onclick="scrollKe('hero')">
           <div class="school-logo-box">
-            <img src="logo-smkba.png" alt="Logo SMK Banjar Asri" class="school-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <img
+              src="IMG-20261007-WA0030(1).jpg"
+              alt="Logo Teknik Komputer dan Jaringan SMK Banjar Asri Cimaung"
+              class="school-logo-img"
+              style="object-fit: contain; padding: 3px;"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
             <span style="display:none; font-weight:800; font-size:0.78rem; color:var(--accent-dark);">TKJ</span>
           </div>
           <div class="school-brand-text">
@@ -1331,7 +554,7 @@
             <button class="nav-btn" onclick="scrollKe('komentar-section', this)">Komentar</button>
           </div>
 
-          <div class="gender-switch" role="group" aria-label="Pilih mode tema cewek atau cowok">
+          <div class="gender-switch">
             <button class="gender-btn active" id="btnModeCewe" onclick="setGenderTheme('cewe')">♀ Cewek</button>
             <button class="gender-btn" id="btnModeCowo" onclick="setGenderTheme('cowo')">♂ Cowok</button>
           </div>
@@ -1341,11 +564,7 @@
       </div>
     </header>
 
-    <!-- Hero Banner -->
     <section class="hero-banner" id="hero">
-      <div class="hero-decor-circle hero-decor-1"></div>
-      <div class="hero-decor-circle hero-decor-2"></div>
-
       <div class="hero-inner">
         <div>
           <span class="hero-kicker" id="heroKickerText">SMK BANJAR ASRI • KOMPETENSI KEAHLIAN TKJ</span>
@@ -1353,10 +572,9 @@
             LEARNING PLATFORM SMK BANJAR ASRI
             <span class="hero-highlight">Teknik Komputer &amp; Jaringan</span>
           </h1>
-          <p id="heroDescText">
-            Selamat datang di pusat informasi dan panduan belajar interaktif jurusan Teknik Komputer dan Jaringan SMK Banjar Asri Cimaung. Pelajari 5 materi inti, simulasi kabel LAN, game edukatif, dan kuis 5 soal tiap bab.
+          <p>
+            Pusat belajar interaktif jurusan Teknik Komputer dan Jaringan SMK Banjar Asri Cimaung. Pelajari 5 materi inti, simulasi kabel LAN, game edukatif, dan kuis 5 soal tiap bab.
           </p>
-
           <div class="hero-actions">
             <button class="btn-hero-primary" onclick="scrollKe('materi-section')">Lihat Panduan Materi ↓</button>
             <button class="btn-hero-secondary" onclick="scrollKe('interactive-section')">Cek Game &amp; Praktik</button>
@@ -1365,13 +583,13 @@
 
         <div class="mascot-stage">
           <div class="speech-bubble" id="heroBubble">"Hiii! Siap belajar di Learning Platform SMK Banjar Asri?"</div>
-          <div class="bunbyte-float" id="heroMascotSlot" onclick="gantiDialogHero()" title="Klik BUNBYTE!"></div>
+          <div class="bunbyte-float" id="heroMascotSlot" onclick="gantiDialogHero()"></div>
         </div>
       </div>
     </section>
 
     <main>
-      <div class="personal-banner" id="personalBanner">
+      <div class="personal-banner">
         <div>
           <strong style="font-size:1rem; color:var(--accent-dark);" id="greetingText">Halo, Pengunjung TKJ!</strong>
           <p style="font-size:0.84rem; color:var(--text-muted); font-weight:600; margin-top:2px;" id="greetingSubtext">
@@ -1388,18 +606,12 @@
       <section id="materi-section">
         <div class="sec-head">
           <h2>📘 5 Materi Utama TKJ</h2>
-          <p>Cari topik materi TKJ atau klik salah satu bab untuk membaca materi, membuka praktik/game, dan mengerjakan kuis</p>
+          <p>Cari topik atau klik salah satu bab untuk membaca materi, membuka praktik/game, dan mengerjakan kuis</p>
         </div>
 
         <div class="search-bar-wrap">
           <span>🔍</span>
-          <input
-            type="text"
-            class="search-input"
-            id="searchMateriInput"
-            placeholder="Cari materi (misal: OSI, Subnetting, Kabel LAN, RAM, Switch)..."
-            oninput="filterMateri()"
-          />
+          <input type="text" class="search-input" id="searchMateriInput" placeholder="Cari materi (misal: OSI, Subnetting, Kabel LAN, RAM, Switch)..." oninput="filterMateri()" />
           <button class="btn-matcha" style="padding:5px 10px; font-size:0.78rem;" onclick="resetPencarianMateri()">Reset</button>
         </div>
 
@@ -1432,7 +644,7 @@
           </div>
 
           <div style="margin-top:20px; display:flex; gap:10px; justify-content:flex-end; flex-wrap:wrap;">
-            <button class="btn-matcha" id="btnKeAktivitas" onclick="scrollKe('interactive-section')">Buka Praktik / Game 🎮</button>
+            <button class="btn-matcha" onclick="scrollKe('interactive-section')">Buka Praktik / Game 🎮</button>
             <button class="btn-accent" onclick="mulaiKuisBab(true)">Kerjakan Kuis 5 Soal 📝</button>
           </div>
         </div>
@@ -1452,7 +664,6 @@
             <button class="btn-matcha" onclick="pilihBab(4, false)">5. IP & Subnetting</button>
           </div>
         </div>
-
         <div id="interactiveContent"></div>
       </section>
 
@@ -1466,11 +677,8 @@
           <div>
             <div class="quiz-question" id="quizQuestionText">Memuat pertanyaan...</div>
             <div class="options-list" id="quizOptions"></div>
-            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;">
-              <button class="btn-accent" id="btnNextSoal" onclick="lanjutSoal()" style="display:none;">Soal Berikutnya →</button>
-            </div>
+            <button class="btn-accent" id="btnNextSoal" onclick="lanjutSoal()" style="display:none;">Soal Berikutnya →</button>
           </div>
-
           <div class="mascot-stage">
             <div class="speech-bubble" id="quizBubble">"Let's explore the world of technology!"</div>
             <div id="quizMascotSlot"></div>
@@ -1481,34 +689,25 @@
       <section class="panel-box" id="achievement-section">
         <div class="sec-head" style="margin-bottom:14px;">
           <h2>🏆 Achievement Learning Platform</h2>
-          <p>Selesaikan kuis 5 soal tiap bab (nilai ≥ 80) dan selesaikan game/praktik untuk membuka semua lencana!</p>
+          <p>Nilai kuis ≥ 80 dan selesaikan game untuk membuka lencana!</p>
         </div>
-
         <div class="bunbyte-tip-bar" style="margin-bottom:18px;">
           <div id="achieveMascotSlot" style="flex-shrink:0;"></div>
           <div>
             <strong style="color:var(--accent-dark);">🐰 Pesan Spesial BUNBYTE:</strong>
-            <span id="achieveSpeech">"Hiii! Siap belajar TKJ hari ini? Ayo taklukkan 5 materi dan game serunya!"</span>
+            <span id="achieveSpeech">"Hiii! Siap belajar TKJ hari ini?"</span>
           </div>
         </div>
-
         <div class="badges-grid" id="badgesGrid"></div>
       </section>
 
       <section class="panel-box" id="komentar-section">
         <div class="panel-top">
           <div>
-            <span class="hero-tag" style="margin-bottom:6px;">INTERAKSI DINAMIS • KOMENTAR</span>
+            <span class="hero-tag" style="margin-bottom:6px;">KOMENTAR</span>
             <h2 style="margin-bottom:2px;">💬 Komentar & Catatan Belajar</h2>
           </div>
-          <input
-            type="text"
-            class="field-input"
-            id="cariKomentarInput"
-            style="max-width:240px;"
-            placeholder="Cari komentar..."
-            oninput="renderKomentar()"
-          />
+          <input type="text" class="field-input" id="cariKomentarInput" style="max-width:240px;" placeholder="Cari komentar..." oninput="renderKomentar()" />
         </div>
 
         <form class="comment-form" onsubmit="tambahKomentar(event)">
@@ -1516,7 +715,7 @@
             <input type="text" class="field-input" id="komentarNama" placeholder="Nama kamu" required />
             <input type="text" class="field-input" id="komentarKelas" placeholder="Kelas (misal: XI TKJ 1)" />
           </div>
-          <textarea class="field-textarea" id="komentarIsi" rows="2" placeholder="Tulis komentar, pertanyaan materi, atau catatan uprak di sini..." required></textarea>
+          <textarea class="field-textarea" id="komentarIsi" rows="2" placeholder="Tulis komentar atau catatan belajar..." required></textarea>
           <div style="display:flex; justify-content:flex-end;">
             <button type="submit" class="btn-accent">Kirim Komentar 💌</button>
           </div>
@@ -1526,19 +725,10 @@
       </section>
     </main>
 
-    <!-- Footer Paling Bawah -->
     <footer class="site-footer">
-      <div class="footer-inner">
-        <div class="footer-title">SMK Banjar Asri — Cimaung</div>
-        <div class="footer-major">Kompetensi keahlian Teknik Komputer dan Jaringan, 2026</div>
-        <div class="footer-copy">Learning Platform Interaktif • Teknik Komputer &amp; Jaringan</div>
-      </div>
+      <div class="footer-title">SMK Banjar Asri — Cimaung</div>
+      <div class="footer-major">Kompetensi keahlian Teknik Komputer dan Jaringan, 2026</div>
     </footer>
-
-    <div class="corner-buddy">
-      <div class="corner-bubble" id="cornerBubble">"Hiii! Siap belajar TKJ hari ini?"</div>
-      <div class="corner-avatar" id="cornerMascotSlot" onclick="sapaCornerBuddy()" title="Klik BUNBYTE teman belajarmu!"></div>
-    </div>
   </div>
 
   <script>
@@ -1555,26 +745,15 @@
     let lastQuizInfo = JSON.parse(localStorage.getItem(STORAGE_KEYS.lastQuiz) || 'null');
     let lencanaTerbuka = JSON.parse(localStorage.getItem(STORAGE_KEYS.badges) || '[false,false,false,false,false,false,false]');
     let komentarList = JSON.parse(localStorage.getItem(STORAGE_KEYS.comments) || 'null') || [
-      {
-        id: 1,
-        nama: 'BUNBYTE (Asisten TKJ)',
-        kelas: 'XI TKJ 1',
-        isi: 'Selamat datang di Learning Platform SMK Banjar Asri! Silakan eksplorasi 5 materi, simulasi kabel LAN, game, dan kuisnya.',
-        waktu: 'Hari ini • 08.00'
-      }
+      { id: 1, nama: 'BUNBYTE', kelas: 'XI TKJ 1', isi: 'Selamat belajar di Learning Platform SMK Banjar Asri!', waktu: 'Hari ini' }
     ];
 
     function simpanState() {
       localStorage.setItem(STORAGE_KEYS.badges, JSON.stringify(lencanaTerbuka));
       localStorage.setItem(STORAGE_KEYS.comments, JSON.stringify(komentarList));
-      if (currentUser) {
-        localStorage.setItem(STORAGE_KEYS.user, JSON.stringify(currentUser));
-      } else {
-        localStorage.removeItem(STORAGE_KEYS.user);
-      }
-      if (lastQuizInfo) {
-        localStorage.setItem(STORAGE_KEYS.lastQuiz, JSON.stringify(lastQuizInfo));
-      }
+      if (currentUser) localStorage.setItem(STORAGE_KEYS.user, JSON.stringify(currentUser));
+      else localStorage.removeItem(STORAGE_KEYS.user);
+      if (lastQuizInfo) localStorage.setItem(STORAGE_KEYS.lastQuiz, JSON.stringify(lastQuizInfo));
     }
 
     function bukaHalamanLogin() {
@@ -1616,19 +795,10 @@
       localStorage.setItem(STORAGE_KEYS.theme, gender);
       const isCowo = gender === 'cowo';
       document.body.classList.toggle('theme-cowo', isCowo);
-
-      ['btnModeCewe', 'gateBtnCewe'].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.classList.toggle('active', !isCowo);
-      });
-      ['btnModeCowo', 'gateBtnCowo'].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.classList.toggle('active', isCowo);
-      });
-
+      ['btnModeCewe', 'gateBtnCewe'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.toggle('active', !isCowo); });
+      ['btnModeCowo', 'gateBtnCowo'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.toggle('active', isCowo); });
       const badgeNav = document.getElementById('modeBadgeNav');
       if (badgeNav) badgeNav.textContent = isCowo ? 'Mode Cowok' : 'Mode Cewek';
-
       updatePersonalisasi();
       refreshAllMascots();
     }
@@ -1638,11 +808,7 @@
       const statBadges = document.getElementById('statBadges');
       const statLastQuiz = document.getElementById('statLastQuiz');
       if (statBadges) statBadges.textContent = `Lencana: ${jumlahLencana}/7`;
-      if (statLastQuiz) {
-        statLastQuiz.textContent = lastQuizInfo
-          ? `Kuis Terakhir: ${lastQuizInfo.bab} (${lastQuizInfo.nilai})`
-          : 'Kuis Terakhir: -';
-      }
+      if (statLastQuiz) statLastQuiz.textContent = lastQuizInfo ? `Kuis Terakhir: ${lastQuizInfo.bab} (${lastQuizInfo.nilai})` : 'Kuis Terakhir: -';
 
       const greetEl = document.getElementById('greetingText');
       const subEl = document.getElementById('greetingSubtext');
@@ -1654,30 +820,13 @@
 
       if (currentUser) {
         if (greetEl) greetEl.textContent = `Halo, ${currentUser.nama} (${currentUser.kelas})! ✨`;
-        if (subEl) subEl.textContent = `Halaman terpersonalisasi aktif • ${jumlahLencana} dari 7 lencana terbuka.`;
-        if (heroKicker) heroKicker.textContent = `SMK BANJAR ASRI • ${currentUser.kelas.toUpperCase()} • ${currentGender === 'cowo' ? 'TEMA BIRU' : 'TEMA PINK'}`;
-        if (heroBubble) heroBubble.textContent = `"Hai ${currentUser.nama.split(' ')[0]}! Siap belajar TKJ hari ini?"`;
+        if (subEl) subEl.textContent = `${jumlahLencana} dari 7 lencana terbuka.`;
+        if (heroKicker) heroKicker.textContent = `SMK BANJAR ASRI • ${currentUser.kelas.toUpperCase()}`;
+        if (heroBubble) heroBubble.textContent = `"Hai ${currentUser.nama.split(' ')[0]}! Siap belajar TKJ?"`;
         if (btnNavLogin) btnNavLogin.textContent = `👤 ${currentUser.nama.split(' ')[0]}`;
         if (komenNama) komenNama.value = currentUser.nama;
         if (komenKelas) komenKelas.value = currentUser.kelas;
-      } else {
-        if (greetEl) greetEl.textContent = 'Halo, Pengunjung TKJ!';
-        if (subEl) subEl.textContent = 'Progres kuis, lencana, dan komentar tersimpan otomatis di browser ini.';
-        if (heroKicker) heroKicker.textContent = `SMK BANJAR ASRI • KOMPETENSI KEAHLIAN TKJ • ${currentGender === 'cowo' ? 'TEMA BIRU' : 'TEMA PINK'}`;
-        if (heroBubble) heroBubble.textContent = '"Hiii! Siap belajar di Learning Platform SMK Banjar Asri?"';
-        if (btnNavLogin) btnNavLogin.textContent = '🔐 Login';
       }
-    }
-
-    function refreshAllMascots() {
-      const heroSlot = document.getElementById('heroMascotSlot');
-      const cornerSlot = document.getElementById('cornerMascotSlot');
-      if (heroSlot) heroSlot.innerHTML = renderBunbyteSVG('normal', 165);
-      if (cornerSlot) cornerSlot.innerHTML = renderBunbyteSVG('normal', 48);
-      renderMateri();
-      renderAchievements();
-      const qSlot = document.getElementById('quizMascotSlot');
-      if (qSlot) qSlot.innerHTML = renderBunbyteSVG('normal', 145);
     }
 
     function renderBunbyteSVG(expression = 'normal', size = 145) {
@@ -1686,239 +835,110 @@
       const earAccent = isCowo ? '#BFDBFE' : '#FFD6E5';
       const cheekFill = isCowo ? '#60A5FA' : '#FF6FA5';
       const noseFill = isCowo ? '#2F7CF6' : '#FF6FA5';
-      const mouthAccent = isCowo ? '#93C5FD' : '#FF8FB7';
-
-      let eyesSVG = '';
-      let mouthSVG = '';
-      let extraDecor = '';
-
-      if (expression === 'happy') {
-        eyesSVG = `
-          <path d="M68 92 Q75 83 82 92" stroke="#4A3B42" stroke-width="3.5" stroke-linecap="round" fill="none"/>
-          <path d="M118 92 Q125 83 132 92" stroke="#4A3B42" stroke-width="3.5" stroke-linecap="round" fill="none"/>
-        `;
-        mouthSVG = `<path d="M93 102 Q100 112 107 102 Z" fill="${mouthAccent}" stroke="#4A3B42" stroke-width="2.5" stroke-linejoin="round"/>`;
-        extraDecor = `<text x="152" y="65" font-size="18">✨</text>`;
-      } else if (expression === 'oops') {
-        eyesSVG = `
-          <path d="M69 86 L80 91 L69 96" stroke="#4A3B42" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-          <path d="M131 86 L120 91 L131 96" stroke="#4A3B42" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-        `;
-        mouthSVG = `<circle cx="100" cy="105" r="4.5" fill="${mouthAccent}" stroke="#4A3B42" stroke-width="2.3"/>`;
-        extraDecor = `<text x="150" y="68" font-size="16">💧</text>`;
-      } else if (expression === 'celebrate') {
-        eyesSVG = `
-          <circle cx="75" cy="90" r="6.5" fill="#4A3B42"/>
-          <circle cx="77" cy="88" r="2.4" fill="#FFFFFF"/>
-          <circle cx="72" cy="92" r="1.3" fill="#FFFFFF"/>
-          <circle cx="125" cy="90" r="6.5" fill="#4A3B42"/>
-          <circle cx="127" cy="88" r="2.4" fill="#FFFFFF"/>
-          <circle cx="122" cy="92" r="1.3" fill="#FFFFFF"/>
-        `;
-        mouthSVG = `<path d="M91 101 Q100 114 109 101 Z" fill="${mouthAccent}" stroke="#4A3B42" stroke-width="2.5"/>`;
-        extraDecor = `<text x="26" y="62" font-size="18">🎉</text><text x="154" y="62" font-size="18">⭐</text>`;
-      } else {
-        eyesSVG = `
-          <circle cx="75" cy="90" r="6" fill="#4A3B42"/>
-          <circle cx="77" cy="88" r="2.2" fill="#FFFFFF"/>
-          <circle cx="125" cy="90" r="6" fill="#4A3B42"/>
-          <circle cx="127" cy="88" r="2.2" fill="#FFFFFF"/>
-        `;
-        mouthSVG = `<path d="M93 102 Q97 107 100 103 Q103 107 107 102" stroke="#4A3B42" stroke-width="2.8" stroke-linecap="round" fill="none"/>`;
-      }
-
       return `
-        <svg width="${size}" height="${size}" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <svg width="${size}" height="${size}" viewBox="0 0 200 200" fill="none">
           <rect x="64" y="14" width="22" height="54" rx="11" fill="#FFFFFF" stroke="#4A3B42" stroke-width="3"/>
           <rect x="70" y="22" width="10" height="38" rx="5" fill="${earAccent}"/>
           <rect x="114" y="14" width="22" height="54" rx="11" fill="#FFFFFF" stroke="#4A3B42" stroke-width="3"/>
           <rect x="120" y="22" width="10" height="38" rx="5" fill="${earAccent}"/>
-          <path d="M52 84 C52 46, 148 46, 148 84" stroke="#88B884" stroke-width="7" stroke-linecap="round"/>
           <path d="M54 134 C54 118, 146 118, 146 134 L154 176 C154 184, 46 184, 46 176 Z" fill="${hoodieFill}" stroke="#4A3B42" stroke-width="3"/>
-          <line x1="88" y1="126" x2="88" y2="142" stroke="#FFFDF9" stroke-width="3" stroke-linecap="round"/>
-          <line x1="112" y1="126" x2="112" y2="142" stroke="#FFFDF9" stroke-width="3" stroke-linecap="round"/>
-          <rect x="77" y="128" width="46" height="14" rx="7" fill="#E4F2E1" stroke="#88B884" stroke-width="1.5"/>
-          <text x="100" y="138" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="8" font-weight="800" fill="#4E7A4B">TKJ LEARN</text>
           <ellipse cx="100" cy="90" rx="46" ry="38" fill="#FFFFFF" stroke="#4A3B42" stroke-width="3"/>
-          <rect x="44" y="74" width="14" height="30" rx="7" fill="#88B884" stroke="#4A3B42" stroke-width="2.5"/>
-          <rect x="142" y="74" width="14" height="30" rx="7" fill="#88B884" stroke="#4A3B42" stroke-width="2.5"/>
           <ellipse cx="64" cy="100" rx="7.5" ry="4.5" fill="${cheekFill}" opacity="0.55"/>
           <ellipse cx="136" cy="100" rx="7.5" ry="4.5" fill="${cheekFill}" opacity="0.55"/>
           <ellipse cx="100" cy="96" rx="3.5" ry="2.5" fill="${noseFill}"/>
-          ${eyesSVG}
-          ${mouthSVG}
-          <rect x="64" y="145" width="72" height="42" rx="8" fill="#FAF3E8" stroke="#4A3B42" stroke-width="3"/>
-          <circle cx="100" cy="166" r="7" fill="#88B884"/>
-          <path d="M97 166 L99 168 L104 163" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-          <rect x="56" y="185" width="88" height="7" rx="3.5" fill="#88B884" stroke="#4A3B42" stroke-width="2.5"/>
-          ${extraDecor}
+          <circle cx="75" cy="90" r="6" fill="#4A3B42"/>
+          <circle cx="125" cy="90" r="6" fill="#4A3B42"/>
+          <path d="M93 102 Q100 ${expression === 'happy' || expression === 'celebrate' ? '112' : '106'} 107 102" stroke="#4A3B42" stroke-width="2.8" stroke-linecap="round" fill="none"/>
         </svg>
       `;
     }
 
+    function refreshAllMascots() {
+      const heroSlot = document.getElementById('heroMascotSlot');
+      if (heroSlot) heroSlot.innerHTML = renderBunbyteSVG('normal', 155);
+      renderMateri();
+      renderAchievements();
+      const qSlot = document.getElementById('quizMascotSlot');
+      if (qSlot) qSlot.innerHTML = renderBunbyteSVG('normal', 135);
+    }
+
     const komponenData = [
-      {
-        id: 'cpu',
-        nama: 'Processor (CPU)',
-        fungsi: 'Otak pemroses instruksi dan perhitungan komputer.',
-        svg: `<svg width="90" height="70" viewBox="0 0 90 70">
-          <rect x="20" y="10" width="50" height="50" rx="8" fill="#E4F2E1" stroke="#4E7A4B" stroke-width="3"/>
-          <rect x="31" y="21" width="28" height="28" rx="4" fill="#FFD6E5" stroke="#E0578A" stroke-width="2"/>
-          <line x1="12" y1="20" x2="20" y2="20" stroke="#4A3B42" stroke-width="2.5"/>
-          <line x1="12" y1="35" x2="20" y2="35" stroke="#4A3B42" stroke-width="2.5"/>
-          <line x1="12" y1="50" x2="20" y2="50" stroke="#4A3B42" stroke-width="2.5"/>
-          <line x1="70" y1="20" x2="78" y2="20" stroke="#4A3B42" stroke-width="2.5"/>
-          <line x1="70" y1="35" x2="78" y2="35" stroke="#4A3B42" stroke-width="2.5"/>
-          <line x1="70" y1="50" x2="78" y2="50" stroke="#4A3B42" stroke-width="2.5"/>
-        </svg>`
-      },
-      {
-        id: 'ram',
-        nama: 'RAM (Memory)',
-        fungsi: 'Penyimpanan sementara berkecepatan tinggi saat program berjalan.',
-        svg: `<svg width="90" height="70" viewBox="0 0 90 70">
-          <rect x="8" y="20" width="74" height="30" rx="5" fill="#88B884" stroke="#4E7A4B" stroke-width="2.5"/>
-          <rect x="16" y="26" width="12" height="12" rx="2" fill="#4A3B42"/>
-          <rect x="33" y="26" width="12" height="12" rx="2" fill="#4A3B42"/>
-          <rect x="50" y="26" width="12" height="12" rx="2" fill="#4A3B42"/>
-          <rect x="66" y="26" width="9" height="12" rx="2" fill="#4A3B42"/>
-          <rect x="20" y="45" width="50" height="5" fill="#FDE047"/>
-        </svg>`
-      },
-      {
-        id: 'psu',
-        nama: 'Power Supply (PSU)',
-        fungsi: 'Mengubah arus listrik AC menjadi DC stabil untuk komponen PC.',
-        svg: `<svg width="90" height="70" viewBox="0 0 90 70">
-          <rect x="14" y="14" width="62" height="42" rx="7" fill="#FAF3E8" stroke="#4A3B42" stroke-width="2.5"/>
-          <circle cx="36" cy="35" r="13" fill="#FFD6E5" stroke="#E0578A" stroke-width="2"/>
-          <circle cx="36" cy="35" r="5" fill="#88B884"/>
-          <rect x="56" y="22" width="13" height="8" rx="2" fill="#4A3B42"/>
-          <rect x="56" y="36" width="13" height="10" rx="2" fill="#88B884"/>
-        </svg>`
-      },
-      {
-        id: 'motherboard',
-        nama: 'Motherboard',
-        fungsi: 'Papan sirkuit utama penghubung seluruh komponen komputer.',
-        svg: `<svg width="90" height="70" viewBox="0 0 90 70">
-          <rect x="16" y="10" width="58" height="50" rx="6" fill="#E4F2E1" stroke="#4E7A4B" stroke-width="2.5"/>
-          <rect x="24" y="18" width="20" height="20" rx="3" fill="#FFFFFF" stroke="#4A3B42" stroke-width="2"/>
-          <rect x="50" y="18" width="16" height="32" rx="2" fill="#FFD6E5" stroke="#E0578A" stroke-width="1.8"/>
-          <line x1="24" y1="46" x2="44" y2="46" stroke="#4A3B42" stroke-width="2"/>
-        </svg>`
-      }
+      { id: 'cpu', nama: 'Processor (CPU)', fungsi: 'Otak pemroses instruksi komputer.', svg: `<svg width="80" height="60" viewBox="0 0 90 70"><rect x="20" y="10" width="50" height="50" rx="8" fill="#E4F2E1" stroke="#4E7A4B" stroke-width="3"/><rect x="31" y="21" width="28" height="28" rx="4" fill="#FFD6E5" stroke="#E0578A" stroke-width="2"/></svg>` },
+      { id: 'ram', nama: 'RAM (Memory)', fungsi: 'Penyimpanan sementara saat program jalan.', svg: `<svg width="80" height="60" viewBox="0 0 90 70"><rect x="8" y="20" width="74" height="30" rx="5" fill="#88B884" stroke="#4E7A4B" stroke-width="2.5"/></svg>` },
+      { id: 'psu', nama: 'Power Supply (PSU)', fungsi: 'Menyuplai daya listrik stabil ke PC.', svg: `<svg width="80" height="60" viewBox="0 0 90 70"><rect x="14" y="14" width="62" height="42" rx="7" fill="#FAF3E8" stroke="#4A3B42" stroke-width="2.5"/><circle cx="36" cy="35" r="12" fill="#FFD6E5" stroke="#E0578A" stroke-width="2"/></svg>` },
+      { id: 'motherboard', nama: 'Motherboard', fungsi: 'Papan sirkuit utama penghubung komponen.', svg: `<svg width="80" height="60" viewBox="0 0 90 70"><rect x="16" y="10" width="58" height="50" rx="6" fill="#E4F2E1" stroke="#4E7A4B" stroke-width="2.5"/></svg>` }
     ];
 
     const daftarBab = [
       {
-        bab: "Materi 1",
-        judul: "Pengenalan Jaringan Komputer",
-        desc: "Konsep dasar jaringan, jenis LAN/MAN/WAN, topologi, dan perangkat jaringan.",
-        ringkasan: "<strong>Jaringan Komputer</strong> adalah hubungan antara dua atau lebih perangkat yang saling terhubung untuk berbagi data, informasi, dan sumber daya (seperti printer atau koneksi internet).",
-        poin: [
-          "<strong>Cakupan Jaringan:</strong> <em>LAN</em> (area lokal seperti rumah/sekolah), <em>MAN</em> (antar gedung/kota), dan <em>WAN</em> (area luas/internet).",
-          "<strong>Topologi Populer:</strong> <em>Star</em> (terhubung ke switch/hub pusat), <em>Bus</em>, <em>Ring</em>, dan <em>Mesh</em>.",
-          "<strong>Perangkat Utama:</strong> <em>Switch</em> (menghubungkan perangkat di LAN), <em>Router</em> (menghubungkan antar jaringan), dan <em>Access Point</em> (jaringan nirkabel/Wi-Fi)."
-        ],
-        tipsBunbyte: "Bedakan fungsi Switch dan Router: Switch menghubungkan perangkat dalam satu jaringan lokal, sedangkan Router menghubungkan jaringan yang berbeda!",
+        bab: "Materi 1", judul: "Pengenalan Jaringan Komputer", desc: "Konsep jaringan, LAN/MAN/WAN, topologi, dan perangkat.",
+        ringkasan: "<strong>Jaringan Komputer</strong> menghubungkan dua atau lebih perangkat untuk berbagi data dan sumber daya.",
+        poin: ["<strong>LAN / MAN / WAN:</strong> Lokal, antargedung/kota, hingga jaringan luas.", "<strong>Topologi Star:</strong> Terhubung ke switch/hub pusat.", "<strong>Switch vs Router:</strong> Switch di jaringan lokal, Router antar jaringan."],
+        tipsBunbyte: "Switch menghubungkan perangkat di satu LAN, sedangkan Router menghubungkan antar jaringan!",
         kuis: [
-          { tanya: "Jaringan komputer yang mencakup area terbatas seperti satu ruang lab atau sekolah disebut...", opsi: ["LAN", "MAN", "WAN", "PAN"], benar: 0 },
-          { tanya: "Perangkat yang berfungsi menghubungkan beberapa komputer dalam satu jaringan lokal (LAN) berdasarkan MAC Address adalah...", opsi: ["Modem", "Switch", "Antena", "UPS"], benar: 1 },
-          { tanya: "Topologi jaringan yang menggunakan perangkat pusat (seperti switch) untuk menghubungkan setiap node disebut topologi...", opsi: ["Ring", "Bus", "Star", "Linear"], benar: 2 },
-          { tanya: "Perangkat yang bertugas meneruskan paket data antar jaringan berbeda (misalnya dari LAN ke internet) adalah...", opsi: ["Switch", "Hub", "Router", "Kabel UTP"], benar: 2 },
-          { tanya: "Manfaat utama membangun jaringan komputer adalah...", opsi: ["Memboroskan kabel", "Berbagi data dan sumber daya", "Mematikan komputer", "Menghapus memori"], benar: 1 }
+          { tanya: "Jaringan area lokal seperti ruang lab atau sekolah disebut...", opsi: ["LAN", "MAN", "WAN", "PAN"], benar: 0 },
+          { tanya: "Perangkat penghubung komputer di LAN berdasarkan MAC Address...", opsi: ["Modem", "Switch", "UPS", "Antena"], benar: 1 },
+          { tanya: "Topologi yang memakai switch/hub di tengah disebut...", opsi: ["Ring", "Bus", "Star", "Mesh"], benar: 2 },
+          { tanya: "Perangkat yang meneruskan paket antar jaringan berbeda...", opsi: ["Switch", "Hub", "Router", "Kabel"], benar: 2 },
+          { tanya: "Manfaat utama jaringan komputer adalah...", opsi: ["Boros kabel", "Berbagi data & resource", "Mematikan PC", "Menghapus file"], benar: 1 }
         ]
       },
       {
-        bab: "Materi 2",
-        judul: "Pengenalan Komponen Komputer",
-        desc: "Mengenal hardware utama (CPU, RAM, Motherboard, PSU, Storage) dan tebak gambar.",
-        ringkasan: "<strong>Komponen Komputer (Hardware)</strong> bekerja sama menjalankan proses input, pemrosesan, penyimpanan, dan output data.",
-        poin: [
-          "<strong>Processor (CPU):</strong> Melakukan eksekusi instruksi dan operasi aritmatika/logika.",
-          "<strong>RAM (Random Access Memory):</strong> Menyimpan data sementara saat aplikasi aktif; bersifat volatile (hilang saat mati).",
-          "<strong>Motherboard & PSU:</strong> Motherboard menghubungkan semua komponen, sedangkan Power Supply menyuplai daya listrik."
-        ],
-        tipsBunbyte: "RAM itu ibarat meja kerja: makin luas mejanya, makin banyak buku (aplikasi) yang bisa dibuka sekaligus tanpa lemot!",
+        bab: "Materi 2", judul: "Pengenalan Komponen Komputer", desc: "CPU, RAM, Motherboard, PSU, Storage & tebak gambar.",
+        ringkasan: "<strong>Hardware</strong> bekerja sama menjalankan proses input, proses, simpan, dan output.",
+        poin: ["<strong>CPU:</strong> Memproses instruksi dan perhitungan.", "<strong>RAM:</strong> Memori kerja sementara (volatile).", "<strong>Motherboard & PSU:</strong> Papan utama & penyuplai daya."],
+        tipsBunbyte: "RAM ibarat meja kerja: makin luas mejanya, makin banyak aplikasi lancar dibuka!",
         kuis: [
-          { tanya: "Komponen yang sering disebut sebagai otak pemroses utama komputer adalah...", opsi: ["RAM", "Processor (CPU)", "Monitor", "Keyboard"], benar: 1 },
-          { tanya: "Sifat penyimpanan RAM adalah...", opsi: ["Permanen tanpa listrik", "Sementara (volatile)", "Hanya untuk cetak", "Untuk koneksi Wi-Fi"], benar: 1 },
-          { tanya: "Papan sirkuit utama tempat menancapnya CPU, RAM, dan kartu ekspansi disebut...", opsi: ["Motherboard", "Casing", "Mousepad", "Flashdisk"], benar: 0 },
-          { tanya: "Fungsi utama Power Supply Unit (PSU) pada PC adalah...", opsi: ["Menampilkan gambar", "Menyuplai daya listrik stabil", "Menyimpan file film", "Mengetik dokumen"], benar: 1 },
-          { tanya: "Contoh media penyimpanan permanen (non-volatile) pada komputer adalah...", opsi: ["Register CPU", "Cache L1", "SSD / HDD", "RAM DDR4"], benar: 2 }
+          { tanya: "Otak pemroses utama komputer adalah...", opsi: ["RAM", "Processor (CPU)", "Monitor", "Mouse"], benar: 1 },
+          { tanya: "Sifat penyimpanan RAM adalah...", opsi: ["Permanen", "Sementara (volatile)", "Untuk cetak", "Untuk Wi-Fi"], benar: 1 },
+          { tanya: "Papan sirkuit utama tempat menancapnya komponen...", opsi: ["Motherboard", "Casing", "Mousepad", "Flashdisk"], benar: 0 },
+          { tanya: "Fungsi utama Power Supply (PSU)...", opsi: ["Menampilkan gambar", "Menyuplai daya stabil", "Menyimpan film", "Mengetik"], benar: 1 },
+          { tanya: "Contoh penyimpanan permanen...", opsi: ["Register", "Cache L1", "SSD / HDD", "RAM"], benar: 2 }
         ]
       },
       {
-        bab: "Materi 3",
-        judul: "Kabel LAN",
-        desc: "Standar T568A/T568B, Straight vs Crossover, dan simulasi crimping + LAN Tester.",
-        ringkasan: "<strong>Kabel LAN (UTP)</strong> menghubungkan perangkat jaringan dengan konektor RJ-45 menggunakan standar urutan warna tertentu.",
-        poin: [
-          "<strong>Straight-Through (T568B – T568B):</strong> Untuk perangkat berbeda seperti PC ke Switch atau Switch ke Router.",
-          "<strong>Crossover (T568A – T568B):</strong> Untuk perangkat sejenis seperti PC ke PC.",
-          "<strong>Urutan T568B:</strong> Putih-Oranye, Oranye, Putih-Hijau, Biru, Putih-Biru, Hijau, Putih-Coklat, Coklat."
-        ],
-        tipsBunbyte: "Pin 1–2 selalu keluarga Oranye dan Pin 7–8 selalu keluarga Coklat pada T568B. Jangan sampai tertukar ya!",
+        bab: "Materi 3", judul: "Kabel LAN", desc: "Standar T568A/T568B, Straight/Crossover & simulasi RJ-45.",
+        ringkasan: "<strong>Kabel UTP</strong> memakai konektor RJ-45 dengan standar urutan warna T568A atau T568B.",
+        poin: ["<strong>Straight (T568B):</strong> Untuk PC ke Switch/Router.", "<strong>Crossover:</strong> Untuk perangkat sejenis (PC ke PC).", "<strong>Pin 1–2 T568B:</strong> Putih-Oranye, Oranye."],
+        tipsBunbyte: "Di T568B, Pin 1–2 selalu keluarga Oranye dan Pin 7–8 keluarga Coklat!",
         kuis: [
-          { tanya: "Kabel UTP jenis Straight digunakan untuk menghubungkan...", opsi: ["PC ke Switch", "PC ke PC", "Console ke Router", "Kabel ke Antena"], benar: 0 },
-          { tanya: "Pada standar T568B, warna kabel pada Pin nomor 1 adalah...", opsi: ["Putih-Hijau", "Biru", "Putih-Oranye", "Coklat"], benar: 2 },
-          { tanya: "Pada standar T568B, warna kabel pada Pin nomor 2 adalah...", opsi: ["Oranye", "Hijau", "Putih-Biru", "Putih-Coklat"], benar: 0 },
-          { tanya: "Alat untuk menguji koneksi pin 1 sampai 8 pada kabel LAN disebut...", opsi: ["LAN Tester", "Tang Potong", "Obeng", "Multimeter"], benar: 0 },
-          { tanya: "Batas panjang standar kabel UTP agar sinyal tidak banyak melemah adalah sekitar...", opsi: ["10 meter", "100 meter", "1000 meter", "5 meter"], benar: 1 }
+          { tanya: "Kabel Straight dipakai untuk menghubungkan...", opsi: ["PC ke Switch", "PC ke PC", "Console", "Antena"], benar: 0 },
+          { tanya: "Warna Pin 1 standar T568B adalah...", opsi: ["Putih-Hijau", "Biru", "Putih-Oranye", "Coklat"], benar: 2 },
+          { tanya: "Warna Pin 2 standar T568B adalah...", opsi: ["Oranye", "Hijau", "Putih-Biru", "Coklat"], benar: 0 },
+          { tanya: "Alat penguji koneksi pin 1–8 kabel LAN...", opsi: ["LAN Tester", "Tang Potong", "Obeng", "Multimeter"], benar: 0 },
+          { tanya: "Batas standar panjang kabel UTP...", opsi: ["10 m", "100 m", "1000 m", "5 m"], benar: 1 }
         ]
       },
       {
-        bab: "Materi 4",
-        judul: "OSI Layer dan Protokol Jaringan",
-        desc: "7 lapisan model OSI (Physical sampai Application), protokol jaringan, dan game OSI Pancake.",
-        ringkasan: "<strong>Model OSI (Open Systems Interconnection)</strong> membagi komunikasi jaringan menjadi 7 lapisan agar standar antar perangkat saling kompatibel.",
-        poin: [
-          "<strong>Layer 1–4:</strong> 1. Physical (kabel/sinyal), 2. Data Link (MAC address/switch), 3. Network (IP address/router), 4. Transport (TCP/UDP).",
-          "<strong>Layer 5–7:</strong> 5. Session, 6. Presentation (enkripsi/format), 7. Application (HTTP, DNS, FTP).",
-          "<strong>Protokol Populer:</strong> HTTP/HTTPS (web), DNS (nama domain ke IP), DHCP (IP otomatis), dan SSH (remote aman)."
-        ],
-        tipsBunbyte: "Di game OSI Pancake, susun lapisan dari bawah (Layer 1 Physical) sampai atas (Layer 7 Application) seperti menumpuk pancake!",
+        bab: "Materi 4", judul: "OSI Layer dan Protokol Jaringan", desc: "7 lapisan OSI, protokol & game OSI Pancake.",
+        ringkasan: "<strong>Model OSI</strong> membagi komunikasi jaringan menjadi 7 lapisan standar.",
+        poin: ["<strong>Layer 1–4:</strong> Physical, Data Link, Network, Transport.", "<strong>Layer 5–7:</strong> Session, Presentation, Application.", "<strong>Protokol:</strong> HTTP/HTTPS, DNS, DHCP, SSH."],
+        tipsBunbyte: "Susun OSI Pancake dari bawah (1. Physical) ke atas (7. Application)!",
         kuis: [
-          { tanya: "Model referensi OSI terdiri dari berapa lapisan?", opsi: ["4 lapisan", "5 lapisan", "7 lapisan", "8 lapisan"], benar: 2 },
-          { tanya: "IP Address dan routing berada pada OSI Layer ke-...", opsi: ["Layer 1 (Physical)", "Layer 2 (Data Link)", "Layer 3 (Network)", "Layer 7 (Application)"], benar: 2 },
-          { tanya: "MAC Address dan Switch bekerja pada lapisan...", opsi: ["Data Link (Layer 2)", "Session (Layer 5)", "Presentation (Layer 6)", "Application (Layer 7)"], benar: 0 },
-          { tanya: "Protokol yang menerjemahkan nama domain menjadi alamat IP adalah...", opsi: ["DHCP", "DNS", "ARP", "ICMP"], benar: 1 },
-          { tanya: "Protokol TCP dan UDP berada pada lapisan...", opsi: ["Physical", "Data Link", "Transport", "Application"], benar: 2 }
+          { tanya: "Jumlah lapisan model OSI adalah...", opsi: ["4", "5", "7", "8"], benar: 2 },
+          { tanya: "IP Address & routing berada di Layer...", opsi: ["Layer 1", "Layer 2", "Layer 3", "Layer 7"], benar: 2 },
+          { tanya: "MAC Address & Switch bekerja di lapisan...", opsi: ["Data Link (L2)", "Session (L5)", "Presentation (L6)", "Application (L7)"], benar: 0 },
+          { tanya: "Protokol penerjemah nama domain ke IP...", opsi: ["DHCP", "DNS", "ARP", "ICMP"], benar: 1 },
+          { tanya: "TCP dan UDP berada di lapisan...", opsi: ["Physical", "Data Link", "Transport", "Application"], benar: 2 }
         ]
       },
       {
-        bab: "Materi 5",
-        judul: "IP Address dan Subnetting",
-        desc: "Struktur IPv4, kelas IP privat, prefix /24, Network ID, Broadcast, dan host valid.",
-        ringkasan: "<strong>IP Address (IPv4)</strong> adalah alamat logis 32-bit yang ditulis dalam 4 oktet desimal (contoh: <code>192.168.1.1</code>), sedangkan <strong>Subnetting</strong> membagi jaringan menjadi bagian yang lebih kecil.",
-        poin: [
-          "<strong>IP Privat Kelas C:</strong> Rentang <code>192.168.0.0 – 192.168.255.255</code>, sering dipakai di jaringan lokal.",
-          "<strong>Prefix /24:</strong> Subnet mask <code>255.255.255.0</code> dengan 254 host valid (<code>2^8 - 2 = 254</code>).",
-          "<strong>Alamat Khusus:</strong> IP pertama biasanya Network ID, IP terakhir adalah Broadcast ID, dan IP gateway sering memakai <code>.1</code> atau <code>.254</code>."
-        ],
-        tipsBunbyte: "Rumus jumlah host valid: 2^(jumlah bit host) - 2. Untuk /24 ada 8 bit host: 256 - 2 = 254 host!",
+        bab: "Materi 5", judul: "IP Address dan Subnetting", desc: "IPv4, kelas privat, /24, Network & Broadcast.",
+        ringkasan: "<strong>IPv4</strong> terdiri dari 4 oktet desimal (contoh: <code>192.168.1.1</code>).",
+        poin: ["<strong>Prefix /24:</strong> Mask <code>255.255.255.0</code>.", "<strong>Host Valid /24:</strong> <code>256 - 2 = 254</code> host.", "<strong>IP Privat Kelas C:</strong> <code>192.168.0.0 – 192.168.255.255</code>."],
+        tipsBunbyte: "Rumus host valid: 2^(bit host) - 2. Untuk /24 hasilnya 254 host!",
         kuis: [
-          { tanya: "Subnet mask untuk prefix /24 dalam notasi desimal bertitik adalah...", opsi: ["255.255.0.0", "255.255.255.0", "255.0.0.0", "255.255.255.192"], benar: 1 },
-          { tanya: "Jumlah host valid maksimal pada blok jaringan /24 adalah...", opsi: ["256", "255", "254", "126"], benar: 2 },
-          { tanya: "Alamat IP 192.168.10.50 termasuk kategori...", opsi: ["IP Privat Kelas C", "IP Loopback", "IP Multicast", "IP Kelas A"], benar: 0 },
-          { tanya: "Alamat khusus pada suatu blok subnet yang digunakan untuk mengirim pesan ke seluruh host di jaringan tersebut disebut...", opsi: ["Default Gateway", "Broadcast Address", "Subnet Mask", "DNS Server"], benar: 1 },
-          { tanya: "Alamat loopback standar untuk menguji stack TCP/IP di perangkat sendiri adalah...", opsi: ["127.0.0.1", "10.0.0.1", "172.16.0.1", "8.8.8.8"], benar: 0 }
+          { tanya: "Subnet mask /24 adalah...", opsi: ["255.255.0.0", "255.255.255.0", "255.0.0.0", "255.255.255.192"], benar: 1 },
+          { tanya: "Jumlah host valid maksimal /24...", opsi: ["256", "255", "254", "126"], benar: 2 },
+          { tanya: "IP 192.168.10.50 termasuk...", opsi: ["IP Privat Kelas C", "Loopback", "Multicast", "Kelas A"], benar: 0 },
+          { tanya: "Alamat untuk mengirim pesan ke seluruh host di subnet...", opsi: ["Gateway", "Broadcast", "Mask", "DNS"], benar: 1 },
+          { tanya: "Alamat loopback standar adalah...", opsi: ["127.0.0.1", "10.0.0.1", "172.16.0.1", "8.8.8.8"], benar: 0 }
         ]
       }
     ];
 
-    let babAktif = 0;
-    let indexSoal = 0;
-    let skorSementara = 0;
-    let sudahMenjawab = false;
-    let searchKeyword = '';
-
-    const dialogHeroList = [
-      '"Hiii! Siap belajar di Learning Platform SMK Banjar Asri?"',
-      '"Ada game Tebak Komponen, Simulasi Kabel LAN, dan OSI Pancake! 🐰"',
-      '"Let\'s explore the world of technology!"'
-    ];
+    let babAktif = 0, indexSoal = 0, skorSementara = 0, sudahMenjawab = false, searchKeyword = '';
+    const dialogHeroList = ['"Hiii! Siap belajar di Learning Platform SMK Banjar Asri?"', '"Ada simulasi kabel LAN, game & kuis 5 soal!"'];
     let heroDialogIdx = 0;
 
     function gantiDialogHero() {
@@ -1926,57 +946,19 @@
       document.getElementById('heroBubble').textContent = dialogHeroList[heroDialogIdx];
     }
 
-    const dialogCornerList = [
-      '"Hiii! Siap belajar TKJ hari ini?"',
-      '"Coba susun 7 lapis OSI Pancake dari bawah ke atas ya! 🥞"',
-      '"Semangat latihan kuis 5 soal tiap bab! 🍵"'
-    ];
-    let cornerDialogIdx = 0;
-
-    function sapaCornerBuddy() {
-      cornerDialogIdx = (cornerDialogIdx + 1) % dialogCornerList.length;
-      document.getElementById('cornerBubble').textContent = dialogCornerList[cornerDialogIdx];
-    }
-
-    function filterMateri() {
-      searchKeyword = document.getElementById('searchMateriInput').value.trim().toLowerCase();
-      renderDaftarBab();
-    }
-
-    function resetPencarianMateri() {
-      searchKeyword = '';
-      document.getElementById('searchMateriInput').value = '';
-      renderDaftarBab();
-    }
+    function filterMateri() { searchKeyword = document.getElementById('searchMateriInput').value.trim().toLowerCase(); renderDaftarBab(); }
+    function resetPencarianMateri() { searchKeyword = ''; document.getElementById('searchMateriInput').value = ''; renderDaftarBab(); }
 
     function renderDaftarBab() {
       const grid = document.getElementById('chaptersGrid');
       if (!grid) return;
       grid.innerHTML = '';
-
-      const cocok = daftarBab.map((item, idx) => ({ item, idx })).filter(({ item }) => {
-        if (!searchKeyword) return true;
-        const gabung = `${item.bab} ${item.judul} ${item.desc} ${item.ringkasan} ${item.poin.join(' ')}`.toLowerCase();
-        return gabung.includes(searchKeyword);
-      });
-
-      if (cocok.length === 0) {
-        grid.innerHTML = `<div class="materi-summary" style="grid-column:1/-1; text-align:center;">Tidak ada materi yang cocok dengan kata kunci "<strong>${searchKeyword}</strong>".</div>`;
-        return;
-      }
-
-      cocok.forEach(({ item, idx }) => {
+      daftarBab.forEach((item, idx) => {
+        if (searchKeyword && !`${item.bab} ${item.judul} ${item.desc}`.toLowerCase().includes(searchKeyword)) return;
         const card = document.createElement('div');
         card.className = 'chapter-card' + (idx === babAktif ? ' active' : '');
         card.onclick = () => pilihBab(idx, true);
-        card.innerHTML = `
-          <div>
-            <span class="bab-tag">${item.bab}</span>
-            <h3>${item.judul}</h3>
-            <p>${item.desc}</p>
-          </div>
-          <span class="chapter-link">Baca Materi →</span>
-        `;
+        card.innerHTML = `<div><span class="bab-tag">${item.bab}</span><h3>${item.judul}</h3><p>${item.desc}</p></div><span class="chapter-link">Baca Materi →</span>`;
         grid.appendChild(card);
       });
     }
@@ -1987,15 +969,10 @@
       renderMateri();
       renderAktivitasBab();
       mulaiKuisBab(false);
-      if (autoScroll) {
-        document.getElementById('readerPanel').scrollIntoView({ behavior: 'smooth' });
-      }
+      if (autoScroll) document.getElementById('readerPanel').scrollIntoView({ behavior: 'smooth' });
     }
 
-    function gantiBab(arah) {
-      const next = (babAktif + arah + daftarBab.length) % daftarBab.length;
-      pilihBab(next, false);
-    }
+    function gantiBab(arah) { pilihBab((babAktif + arah + daftarBab.length) % daftarBab.length, false); }
 
     function renderMateri() {
       const data = daftarBab[babAktif];
@@ -2004,33 +981,15 @@
       badge.textContent = `${data.bab.toUpperCase()} • MATERI & TIPS`;
       document.getElementById('readerTitle').textContent = data.judul;
       document.getElementById('readerSummary').innerHTML = data.ringkasan;
-
-      const ul = document.getElementById('readerPoints');
-      ul.innerHTML = '';
-      data.poin.forEach(p => {
-        const li = document.createElement('li');
-        li.innerHTML = p;
-        ul.appendChild(li);
-      });
-
+      document.getElementById('readerPoints').innerHTML = data.poin.map(p => `<li>${p}</li>`).join('');
       const galeriWrap = document.getElementById('komponenGalleryWrap');
       const galeriGrid = document.getElementById('hwGalleryGrid');
       if (babAktif === 1) {
         galeriWrap.style.display = 'block';
-        galeriGrid.innerHTML = komponenData.map(k => `
-          <div class="hw-card">
-            ${k.svg}
-            <h4>${k.nama}</h4>
-            <p>${k.fungsi}</p>
-          </div>
-        `).join('');
-      } else {
-        galeriWrap.style.display = 'none';
-      }
-
-      const sapaanPersonal = currentUser ? ` (${currentUser.nama.split(' ')[0]})` : '';
-      document.getElementById('materiTipText').textContent = `"${data.tipsBunbyte}"${sapaanPersonal}`;
-      document.getElementById('materiMascotSlot').innerHTML = renderBunbyteSVG('happy', 82);
+        galeriGrid.innerHTML = komponenData.map(k => `<div class="hw-card">${k.svg}<h4>${k.nama}</h4><p>${k.fungsi}</p></div>`).join('');
+      } else galeriWrap.style.display = 'none';
+      document.getElementById('materiTipText').textContent = `"${data.tipsBunbyte}"`;
+      document.getElementById('materiMascotSlot').innerHTML = renderBunbyteSVG('happy', 78);
     }
 
     function renderAktivitasBab() {
@@ -2038,246 +997,92 @@
       const title = document.getElementById('interTitle');
       const box = document.getElementById('interactiveContent');
       if (!box) return;
-
-      if (babAktif === 0) {
-        badge.textContent = 'MATERI 1 • TANPA PRAKTIK';
-        title.textContent = '📘 Pengenalan Jaringan Komputer (Fokus Materi & Kuis)';
-        box.innerHTML = `
-          <div class="materi-summary">
-            Materi <strong>Pengenalan Jaringan Komputer</strong> tidak memiliki praktik crimping/game khusus—kamu bisa langsung latihan <strong>Kuis 5 Soal</strong> di bagian bawah atau pindah ke materi lain!
-          </div>
-          <button class="btn-accent" onclick="mulaiKuisBab(true)">Mulai Kuis 5 Soal Materi 1 📝</button>
-        `;
+      if (babAktif === 0 || babAktif === 4) {
+        badge.textContent = `${daftarBab[babAktif].bab.toUpperCase()} • KUIS`;
+        title.textContent = `📘 ${daftarBab[babAktif].judul}`;
+        box.innerHTML = `<div class="materi-summary">Fokus pada materi dan latihan <strong>Kuis 5 Soal</strong> di bawah.</div><button class="btn-accent" onclick="mulaiKuisBab(true)">Mulai Kuis 5 Soal 📝</button>`;
       } else if (babAktif === 1) {
-        badge.textContent = 'GAME INTERAKTIF • MATERI 2';
-        title.textContent = '🧩 Game Tebak Nama Komponen Komputer';
-        box.innerHTML = `
-          <div class="tebak-box">
-            <div class="tebak-img-frame" id="tebakImgArea"></div>
-            <div>
-              <p class="mono-label" style="font-weight:700; font-size:0.82rem; color:var(--accent-dark); margin-bottom:6px;" id="tebakProgress">Ronde 1 dari 4</p>
-              <h3 style="font-size:1.25rem; margin-bottom:12px;">Komponen apakah yang tampak pada gambar di samping?</h3>
-              <div class="options-list" id="tebakOptions"></div>
-              <div id="tebakFeedback" style="font-weight:700; margin-top:8px;"></div>
-            </div>
-          </div>
-        `;
+        badge.textContent = 'GAME • MATERI 2';
+        title.textContent = '🧩 Tebak Komponen Komputer';
+        box.innerHTML = `<div class="tebak-box"><div class="tebak-img-frame" id="tebakImgArea"></div><div><p id="tebakProgress" style="font-weight:700; color:var(--accent-dark);"></p><h3 style="margin:8px 0 12px;">Komponen apakah ini?</h3><div class="options-list" id="tebakOptions"></div><div id="tebakFeedback" style="font-weight:700;"></div></div></div>`;
         mulaiGameTebakKomponen();
       } else if (babAktif === 2) {
         badge.textContent = 'PRAKTIK • MATERI 3';
-        title.textContent = '🔌 Simulasi Crimping Kabel LAN (RJ-45)';
-        box.innerHTML = `
-          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
-            <button class="btn-matcha active-mode" id="btnModeStraight" onclick="ubahModeKabel('straight')">Straight (T568B)</button>
-            <button class="btn-matcha" id="btnModeCross" onclick="ubahModeKabel('cross')">Crossover (T568A)</button>
-          </div>
-          <div class="materi-summary" id="petunjukModeKabel">
-            <strong>Mode Straight (Standar T568B):</strong> Susun 8 warna kabel dari Pin 1 sampai Pin 8 untuk menghubungkan <strong>PC ke Switch/Router</strong>.
-          </div>
-          <div class="rj45-head">
-            <div class="rj45-label">Konektor RJ-45 • Pin 1 sampai Pin 8 (Klik pin untuk mencabut warna)</div>
-            <div class="utp-slots" id="utpSlots"></div>
-          </div>
-          <div class="wire-palette" id="wirePalette"></div>
-          <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
-            <button class="btn-accent" onclick="crimpingDanTes()">Crimping & Tes LAN Tester ⚡</button>
-            <button class="btn-matcha" onclick="resetKabel()">Potong & Ulangi 🔄</button>
-          </div>
-          <div id="hasilSimulasi" style="text-align:center; font-weight:700; margin-top:14px; font-size:0.96rem;"></div>
-          <div class="lan-tester">
-            <div style="font-weight:800; font-size:1.02rem; color:var(--accent-dark);">
-              📟 Indikator Lampu LAN Tester (Pin 1 – 8)
-            </div>
-            <div style="font-size:0.84rem; font-weight:600; color:var(--text-dark); margin-top:3px;" id="testerSubtext">
-              Lampu hijau akan menyala berurutan jika hasil crimping benar!
-            </div>
-            <div class="led-row" id="ledRow"></div>
-          </div>
-        `;
+        title.textContent = '🔌 Simulasi Kabel LAN (RJ-45)';
+        box.innerHTML = `<div class="rj45-head"><div class="rj45-label">Pin 1–8 Standar T568B (Klik pin untuk mencabut)</div><div class="utp-slots" id="utpSlots"></div></div><div class="wire-palette" id="wirePalette"></div><div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;"><button class="btn-accent" onclick="crimpingDanTes()">Crimping & Tes ⚡</button><button class="btn-matcha" onclick="resetKabel()">Reset 🔄</button></div><div id="hasilSimulasi" style="text-align:center; font-weight:700; margin-top:12px;"></div><div class="lan-tester"><strong>📟 LED LAN Tester</strong><div class="led-row" id="ledRow"></div></div>`;
         initLedTester();
         renderSimulasiKabel();
       } else if (babAktif === 3) {
-        badge.textContent = 'GAME INTERAKTIF • MATERI 4';
-        title.textContent = '🥞 Game OSI Pancake Stack (Susun 7 Lapisan OSI)';
-        box.innerHTML = `
-          <div class="materi-summary">
-            Susun lapisan OSI di piring pancake dari <strong>paling bawah (Layer 1: Physical)</strong> sampai <strong>paling atas (Layer 7: Application)</strong>!
-          </div>
-          <div class="pancake-arena">
-            <div>
-              <h3 style="margin-bottom:8px; color:var(--accent-dark);">Pilih Lapisan Pancake:</h3>
-              <div class="pancake-pool" id="pancakePool"></div>
-            </div>
-            <div class="pancake-plate">
-              <div>
-                <div style="display:flex; justify-content:space-between; align-items:center;">
-                  <strong style="color:var(--accent-dark);">🍽️ Piring OSI Pancake</strong>
-                  <button class="btn-matcha" style="padding:5px 11px; font-size:0.8rem;" onclick="initPancakeGame()">Reset</button>
-                </div>
-                <div class="stack-list" id="pancakeStack"></div>
-              </div>
-              <div>
-                <div id="pancakeStatus" style="font-weight:700; font-size:0.9rem; margin-bottom:6px; text-align:center;"></div>
-                <div class="plate-base"></div>
-              </div>
-            </div>
-          </div>
-        `;
+        badge.textContent = 'GAME • MATERI 4';
+        title.textContent = '🥞 OSI Pancake Stack';
+        box.innerHTML = `<div class="pancake-arena"><div class="pancake-pool" id="pancakePool"></div><div class="pancake-plate"><div><strong style="color:var(--accent-dark);">🍽️ Piring OSI Pancake</strong><div class="stack-list" id="pancakeStack"></div></div><div id="pancakeStatus" style="font-weight:700; text-align:center;"></div><div class="plate-base"></div></div></div>`;
         initPancakeGame();
-      } else {
-        badge.textContent = 'MATERI 5 • FOKUS IP & SUBNETTING';
-        title.textContent = '🔢 IP Address & Subnetting (Fokus Materi & Kuis)';
-        box.innerHTML = `
-          <div class="materi-summary">
-            Latihan cepat rumus /24: total alamat = <code>256</code>, dikurangi Network & Broadcast = <code>254</code> IP host siap pakai. Siap uji pemahaman di <strong>Kuis 5 Soal</strong>?
-          </div>
-          <button class="btn-accent" onclick="mulaiKuisBab(true)">Mulai Kuis 5 Soal Materi 5 📝</button>
-        `;
       }
     }
 
-    let tebakIdx = 0;
-    let tebakSkor = 0;
-
-    function mulaiGameTebakKomponen() {
-      tebakIdx = 0;
-      tebakSkor = 0;
-      renderSoalTebak();
-    }
-
+    let tebakIdx = 0, tebakSkor = 0;
+    function mulaiGameTebakKomponen() { tebakIdx = 0; tebakSkor = 0; renderSoalTebak(); }
     function renderSoalTebak() {
       const imgArea = document.getElementById('tebakImgArea');
       const optsArea = document.getElementById('tebakOptions');
       const progEl = document.getElementById('tebakProgress');
       const fbEl = document.getElementById('tebakFeedback');
       if (!imgArea) return;
-
       if (tebakIdx >= komponenData.length) {
-        imgArea.innerHTML = `<div style="font-size:2.6rem;">🎉</div><p style="font-weight:700; margin-top:6px;">Selesai!</p>`;
-        progEl.textContent = 'Game Selesai';
-        optsArea.innerHTML = `<p style="font-weight:700; margin-bottom:10px;">Skor Tebak Komponen kamu: ${tebakSkor} / ${komponenData.length}</p>`;
+        imgArea.innerHTML = '🎉';
+        progEl.textContent = 'Selesai';
+        optsArea.innerHTML = `<p style="font-weight:700;">Skor kamu: ${tebakSkor}/${komponenData.length}</p>`;
         fbEl.innerHTML = `<button class="btn-accent" onclick="mulaiGameTebakKomponen()">Main Lagi 🔄</button>`;
-        if (tebakSkor >= 3) {
-          lencanaTerbuka[5] = true;
-          simpanState();
-          renderAchievements();
-          updatePersonalisasi();
-        }
+        if (tebakSkor >= 3) { lencanaTerbuka[5] = true; simpanState(); renderAchievements(); updatePersonalisasi(); }
         return;
       }
-
       const target = komponenData[tebakIdx];
       progEl.textContent = `Ronde ${tebakIdx + 1} dari ${komponenData.length}`;
-      imgArea.innerHTML = `<div style="padding:10px;">${target.svg.replace('width="90" height="70"', 'width="145" height="115"')}</div>`;
+      imgArea.innerHTML = target.svg;
       fbEl.textContent = '';
-
-      const pilihanAcak = [...komponenData].sort(() => Math.random() - 0.5);
       optsArea.innerHTML = '';
-      pilihanAcak.forEach(item => {
+      [...komponenData].sort(() => Math.random() - 0.5).forEach(item => {
         const btn = document.createElement('button');
         btn.className = 'opt-btn';
         btn.textContent = item.nama;
         btn.onclick = () => {
           optsArea.querySelectorAll('button').forEach(b => b.disabled = true);
-          if (item.id === target.id) {
-            btn.classList.add('correct');
-            tebakSkor++;
-            fbEl.style.color = '#166534';
-            fbEl.textContent = `✅ Benar! Itu ${target.nama} — ${target.fungsi}`;
-          } else {
-            btn.classList.add('wrong');
-            fbEl.style.color = 'var(--accent-dark)';
-            fbEl.textContent = `❌ Kurang tepat. Itu adalah ${target.nama}.`;
-          }
-          setTimeout(() => {
-            tebakIdx++;
-            renderSoalTebak();
-          }, 1250);
+          if (item.id === target.id) { btn.classList.add('correct'); tebakSkor++; fbEl.textContent = `✅ Benar! ${target.nama}`; }
+          else { btn.classList.add('wrong'); fbEl.textContent = `❌ Itu ${target.nama}`; }
+          setTimeout(() => { tebakIdx++; renderSoalTebak(); }, 1000);
         };
         optsArea.appendChild(btn);
       });
     }
 
     const standarT568B = [
-      { id: 'po', nama: 'Putih Oranye', cls: 'c-putih-oranye' },
-      { id: 'o',  nama: 'Oranye',       cls: 'c-oranye' },
-      { id: 'ph', nama: 'Putih Hijau',  cls: 'c-putih-hijau' },
-      { id: 'b',  nama: 'Biru',         cls: 'c-biru' },
-      { id: 'pb', nama: 'Putih Biru',   cls: 'c-putih-biru' },
-      { id: 'h',  nama: 'Hijau',        cls: 'c-hijau' },
-      { id: 'pc', nama: 'Putih Coklat', cls: 'c-putih-coklat' },
-      { id: 'c',  nama: 'Coklat',       cls: 'c-coklat' }
+      { id: 'po', nama: 'Putih Oranye', cls: 'c-putih-oranye' }, { id: 'o', nama: 'Oranye', cls: 'c-oranye' },
+      { id: 'ph', nama: 'Putih Hijau', cls: 'c-putih-hijau' }, { id: 'b', nama: 'Biru', cls: 'c-biru' },
+      { id: 'pb', nama: 'Putih Biru', cls: 'c-putih-biru' }, { id: 'h', nama: 'Hijau', cls: 'c-hijau' },
+      { id: 'pc', nama: 'Putih Coklat', cls: 'c-putih-coklat' }, { id: 'c', nama: 'Coklat', cls: 'c-coklat' }
     ];
-
-    const standarT568A = [
-      { id: 'ph', nama: 'Putih Hijau',  cls: 'c-putih-hijau' },
-      { id: 'h',  nama: 'Hijau',        cls: 'c-hijau' },
-      { id: 'po', nama: 'Putih Oranye', cls: 'c-putih-oranye' },
-      { id: 'b',  nama: 'Biru',         cls: 'c-biru' },
-      { id: 'pb', nama: 'Putih Biru',   cls: 'c-putih-biru' },
-      { id: 'o',  nama: 'Oranye',       cls: 'c-oranye' },
-      { id: 'pc', nama: 'Putih Coklat', cls: 'c-putih-coklat' },
-      { id: 'c',  nama: 'Coklat',       cls: 'c-coklat' }
-    ];
-
-    let modeKabel = 'straight';
     let slotTerisi = Array(8).fill(null);
-    let ledInterval = null;
-
-    function ubahModeKabel(mode) {
-      modeKabel = mode;
-      document.getElementById('btnModeStraight').classList.toggle('active-mode', mode === 'straight');
-      document.getElementById('btnModeCross').classList.toggle('active-mode', mode === 'cross');
-      const info = document.getElementById('petunjukModeKabel');
-      if (mode === 'straight') {
-        info.innerHTML = '<strong>Mode Straight (Standar T568B):</strong> Susun 8 warna kabel dari Pin 1 sampai Pin 8 untuk menghubungkan <strong>PC ke Switch/Router</strong>.';
-      } else {
-        info.innerHTML = '<strong>Mode Crossover (Standar T568A):</strong> Susun ujung kedua memakai <strong>T568A</strong> (Putih-Hijau di Pin 1) untuk menghubungkan <strong>PC ke PC</strong>.';
-      }
-      resetKabel();
-    }
 
     function renderSimulasiKabel() {
       const slotsEl = document.getElementById('utpSlots');
       const paletteEl = document.getElementById('wirePalette');
       if (!slotsEl || !paletteEl) return;
-      slotsEl.innerHTML = '';
-      paletteEl.innerHTML = '';
-
+      slotsEl.innerHTML = ''; paletteEl.innerHTML = '';
       for (let i = 0; i < 8; i++) {
         const item = slotTerisi[i];
-        const slotDiv = document.createElement('div');
-        slotDiv.className = 'slot';
-        slotDiv.onclick = () => {
-          if (slotTerisi[i]) {
-            slotTerisi[i] = null;
-            document.getElementById('hasilSimulasi').textContent = '';
-            matikanSemuaLed();
-            renderSimulasiKabel();
-          }
-        };
-        slotDiv.innerHTML = `
-          <span>Pin ${i + 1}</span>
-          <div class="wire-bar ${item ? item.cls : ''}" style="${!item ? 'background:#FAF3E8' : ''}"></div>
-          <span>${item ? item.nama : 'Kosong'}</span>
-        `;
-        slotsEl.appendChild(slotDiv);
+        const s = document.createElement('div');
+        s.className = 'slot';
+        s.onclick = () => { if (slotTerisi[i]) { slotTerisi[i] = null; renderSimulasiKabel(); } };
+        s.innerHTML = `<span>Pin ${i + 1}</span><div class="wire-bar ${item ? item.cls : ''}"></div><span>${item ? item.nama : 'Kosong'}</span>`;
+        slotsEl.appendChild(s);
       }
-
-      const acak = [...standarT568B].sort((a, b) => a.nama.localeCompare(b.nama));
-      acak.forEach(kabel => {
-        const dipakai = slotTerisi.some(s => s && s.id === kabel.id);
+      standarT568B.forEach(k => {
+        const dipakai = slotTerisi.some(s => s && s.id === k.id);
         const btn = document.createElement('button');
         btn.className = 'wire-btn';
         btn.disabled = dipakai;
-        btn.innerHTML = `<span class="dot-color ${kabel.cls}"></span> ${kabel.nama}`;
-        btn.onclick = () => {
-          const kosongIdx = slotTerisi.findIndex(s => s === null);
-          if (kosongIdx !== -1) {
-            slotTerisi[kosongIdx] = kabel;
-            renderSimulasiKabel();
-          }
-        };
+        btn.innerHTML = `<span class="dot-color ${k.cls}"></span> ${k.nama}`;
+        btn.onclick = () => { const idx = slotTerisi.findIndex(s => s === null); if (idx !== -1) { slotTerisi[idx] = k; renderSimulasiKabel(); } };
         paletteEl.appendChild(btn);
       });
     }
@@ -2286,88 +1091,24 @@
       const row = document.getElementById('ledRow');
       if (!row) return;
       row.innerHTML = '';
-      for (let i = 1; i <= 8; i++) {
-        const item = document.createElement('div');
-        item.className = 'led-item';
-        item.innerHTML = `<div class="led-bulb" id="led-${i}"></div><span>${i}</span>`;
-        row.appendChild(item);
-      }
-    }
-
-    function matikanSemuaLed() {
-      if (ledInterval) clearInterval(ledInterval);
-      for (let i = 1; i <= 8; i++) {
-        const el = document.getElementById(`led-${i}`);
-        if (el) el.classList.remove('on');
-      }
-    }
-
-    function jalankanAnimasiLed(urutanPin) {
-      matikanSemuaLed();
-      let step = 0;
-      ledInterval = setInterval(() => {
-        for (let i = 1; i <= 8; i++) {
-          const led = document.getElementById(`led-${i}`);
-          if (led) led.classList.remove('on');
-        }
-        const pinAktif = urutanPin[step];
-        const aktifEl = document.getElementById(`led-${pinAktif}`);
-        if (aktifEl) aktifEl.classList.add('on');
-        step = (step + 1) % urutanPin.length;
-      }, 420);
+      for (let i = 1; i <= 8; i++) row.innerHTML += `<div class="led-item"><div class="led-bulb" id="led-${i}"></div><span>${i}</span></div>`;
     }
 
     function crimpingDanTes() {
-      const hasilEl = document.getElementById('hasilSimulasi');
-      const testerText = document.getElementById('testerSubtext');
-      if (slotTerisi.includes(null)) {
-        hasilEl.style.color = 'var(--accent-dark)';
-        hasilEl.textContent = '⚠️ Isi semua 8 pin konektor RJ-45 terlebih dahulu ya!';
-        return;
-      }
-
-      const target = modeKabel === 'straight' ? standarT568B : standarT568A;
-      const benar = slotTerisi.every((item, idx) => item.id === target[idx].id);
-
-      if (benar) {
-        hasilEl.style.color = '#166534';
-        if (modeKabel === 'straight') {
-          hasilEl.textContent = '🎉 Yay! Kabel Straight (T568B) ter-crimping sempurna! Lampu LAN Tester menyala 1–8.';
-          testerText.textContent = 'Status LAN Tester: PASS (1-2-3-4-5-6-7-8 menyala berurutan)';
-          jalankanAnimasiLed([1, 2, 3, 4, 5, 6, 7, 8]);
-        } else {
-          hasilEl.textContent = '🎉 Yay! Kabel Crossover (T568A) ter-crimping sempurna! Lampu menyilang 3-6-1-4-5-2-7-8.';
-          testerText.textContent = 'Status LAN Tester: PASS Crossover (Pin 1↔3 dan 2↔6 bertukar)';
-          jalankanAnimasiLed([3, 6, 1, 4, 5, 2, 7, 8]);
-        }
-        luncurkanKonfeti();
-      } else {
-        hasilEl.style.color = 'var(--accent-dark)';
-        hasilEl.textContent = '❌ Ups! Urutan warna belum sesuai standar ' + (modeKabel === 'straight' ? 'T568B' : 'T568A') + '. Klik pin yang salah untuk mengganti!';
-        testerText.textContent = 'Status LAN Tester: ERROR / Urutan pin tertukar';
-        matikanSemuaLed();
-      }
+      const hasil = document.getElementById('hasilSimulasi');
+      if (slotTerisi.includes(null)) { hasil.textContent = '⚠️ Isi semua 8 pin dulu ya!'; return; }
+      const benar = slotTerisi.every((item, i) => item.id === standarT568B[i].id);
+      for (let i = 1; i <= 8; i++) document.getElementById(`led-${i}`).classList.toggle('on', benar);
+      hasil.textContent = benar ? '🎉 Mantap! Urutan T568B benar!' : '❌ Belum pas, cek urutan pin-nya ya.';
     }
 
     function resetKabel() {
       slotTerisi = Array(8).fill(null);
-      const h = document.getElementById('hasilSimulasi');
-      const t = document.getElementById('testerSubtext');
-      if (h) h.textContent = '';
-      if (t) t.textContent = 'Lampu hijau akan menyala berurutan jika hasil crimping benar!';
-      matikanSemuaLed();
+      for (let i = 1; i <= 8; i++) { const el = document.getElementById(`led-${i}`); if (el) el.classList.remove('on'); }
       renderSimulasiKabel();
     }
 
-    const urutanOsiBenar = [
-      "1. Physical",
-      "2. Data Link",
-      "3. Network",
-      "4. Transport",
-      "5. Session",
-      "6. Presentation",
-      "7. Application"
-    ];
+    const urutanOsiBenar = ["1. Physical", "2. Data Link", "3. Network", "4. Transport", "5. Session", "6. Presentation", "7. Application"];
     let tumpukanPancake = [];
 
     function initPancakeGame() {
@@ -2376,309 +1117,128 @@
       const stack = document.getElementById('pancakeStack');
       const status = document.getElementById('pancakeStatus');
       if (!pool || !stack) return;
-
       stack.innerHTML = '';
-      status.style.color = 'var(--text-dark)';
-      status.textContent = 'Mulai dari lapisan paling bawah: 1. Physical';
-
-      const acak = [...urutanOsiBenar].sort(() => Math.random() - 0.5);
+      status.textContent = 'Mulai dari 1. Physical';
       pool.innerHTML = '';
-      acak.forEach(layer => {
+      [...urutanOsiBenar].sort(() => Math.random() - 0.5).forEach(layer => {
         const btn = document.createElement('button');
         btn.className = 'pancake-choice';
         btn.textContent = `🥞 ${layer}`;
-        btn.onclick = () => tambahPancake(layer, btn);
+        btn.onclick = () => {
+          const idx = tumpukanPancake.length;
+          if (layer === urutanOsiBenar[idx]) {
+            btn.disabled = true;
+            tumpukanPancake.push(layer);
+            const disc = document.createElement('div');
+            disc.className = 'pancake-layer' + (layer.startsWith('7.') ? ' top-syrup' : '');
+            disc.textContent = layer;
+            stack.appendChild(disc);
+            if (tumpukanPancake.length === 7) {
+              status.textContent = '🎉 7 Lapisan OSI tersusun!';
+              lencanaTerbuka[6] = true; simpanState(); renderAchievements(); updatePersonalisasi();
+            } else status.textContent = `✅ Lanjut (${tumpukanPancake.length + 1}/7)`;
+          } else status.textContent = `❌ Giliran ${urutanOsiBenar[idx]}`;
+        };
         pool.appendChild(btn);
       });
     }
 
-    function tambahPancake(layer, btn) {
-      const idxSekarang = tumpukanPancake.length;
-      const status = document.getElementById('pancakeStatus');
-      const stack = document.getElementById('pancakeStack');
-
-      if (layer === urutanOsiBenar[idxSekarang]) {
-        btn.disabled = true;
-        tumpukanPancake.push(layer);
-
-        const disc = document.createElement('div');
-        disc.className = 'pancake-layer' + (layer.startsWith('7.') ? ' top-syrup' : '');
-        disc.textContent = layer.startsWith('7.') ? `🍓 ${layer} (Top Topping)` : `🥞 ${layer}`;
-        stack.appendChild(disc);
-
-        if (tumpukanPancake.length === urutanOsiBenar.length) {
-          status.style.color = '#166534';
-          status.textContent = '🎉 Yummy! 7 lapisan OSI Pancake tersusun sempurna dari bawah ke atas!';
-          lencanaTerbuka[6] = true;
-          simpanState();
-          renderAchievements();
-          updatePersonalisasi();
-          luncurkanKonfeti();
-        } else {
-          status.style.color = '#166534';
-          status.textContent = `✅ Pas! Lanjut ke lapisan berikutnya (${tumpukanPancake.length + 1}/7)...`;
-        }
-      } else {
-        status.style.color = 'var(--accent-dark)';
-        status.textContent = `❌ Belum pas! Saat ini giliran lapisan ke-${idxSekarang + 1} (${urutanOsiBenar[idxSekarang]}).`;
-      }
-    }
-
     function mulaiKuisBab(scrollKeKuis = true) {
-      indexSoal = 0;
-      skorSementara = 0;
-      resetTampilanKuisHTML();
+      indexSoal = 0; skorSementara = 0;
+      document.getElementById('quizContainer').innerHTML = `<div><div class="quiz-question" id="quizQuestionText"></div><div class="options-list" id="quizOptions"></div><button class="btn-accent" id="btnNextSoal" onclick="lanjutSoal()" style="display:none;">Soal Berikutnya →</button></div><div class="mascot-stage"><div class="speech-bubble" id="quizBubble">"Semangat!"</div><div id="quizMascotSlot"></div></div>`;
       tampilkanSoal();
-      if (scrollKeKuis) {
-        document.getElementById('kuis-section').scrollIntoView({ behavior: 'smooth' });
-      }
-    }
-
-    function resetTampilanKuisHTML() {
-      document.getElementById('quizContainer').innerHTML = `
-        <div>
-          <div class="quiz-question" id="quizQuestionText"></div>
-          <div class="options-list" id="quizOptions"></div>
-          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;">
-            <button class="btn-accent" id="btnNextSoal" onclick="lanjutSoal()" style="display:none;">Soal Berikutnya →</button>
-          </div>
-        </div>
-        <div class="mascot-stage">
-          <div class="speech-bubble" id="quizBubble">"Let's explore the world of technology!"</div>
-          <div id="quizMascotSlot"></div>
-        </div>
-      `;
+      if (scrollKeKuis) document.getElementById('kuis-section').scrollIntoView({ behavior: 'smooth' });
     }
 
     function tampilkanSoal() {
       sudahMenjawab = false;
       const babData = daftarBab[babAktif];
-      const totalSoal = babData.kuis.length;
       const badge = document.getElementById('quizBadge');
       if (!badge) return;
       badge.textContent = `KUIS 5 SOAL • ${babData.bab.toUpperCase()}`;
-
-      if (indexSoal >= totalSoal) {
-        const nilai = Math.round((skorSementara / totalSoal) * 100);
+      if (indexSoal >= babData.kuis.length) {
+        const nilai = Math.round((skorSementara / babData.kuis.length) * 100);
         const lulus = nilai >= 80;
-        document.getElementById('quizCounter').textContent = 'Hasil Akhir';
-
         lastQuizInfo = { bab: babData.bab, nilai };
-        if (lulus) {
-          lencanaTerbuka[babAktif] = true;
-          luncurkanKonfeti();
-        }
-        simpanState();
-        renderAchievements();
-        updatePersonalisasi();
-
-        const ekspresiHasil = lulus ? 'celebrate' : 'oops';
-        const ucapanHasil = lulus
-          ? `"Hebat${currentUser ? ' ' + currentUser.nama.split(' ')[0] : ''}! Nilai kuis kamu mantap!"`
-          : '"Ups! Jangan menyerah, coba lagi ya!"';
-
-        document.getElementById('quizContainer').innerHTML = `
-          <div>
-            <h3 style="font-size:1.5rem; color:var(--accent-dark); margin-bottom:10px;">
-              ${lulus ? '🎉 Keren! Lencana Materi Terbuka!' : '💪 Yuk Coba Lagi!'}
-            </h3>
-            <p style="font-size:1.04rem; font-weight:700; margin-bottom:8px;">
-              Skor ${babData.bab}: ${skorSementara} dari ${totalSoal} Benar (Nilai: ${nilai})
-            </p>
-            <p style="color:var(--text-muted); font-weight:500; margin-bottom:18px;">
-              ${lulus ? 'Lencana prestasi untuk materi ini sudah terbuka di bagian Achievement!' : 'Baca ulang ringkasan materi & tips BUNBYTE lalu ulangi kuis 5 soal ini.'}
-            </p>
-            <button class="btn-accent" onclick="mulaiKuisBab(false)">Ulangi Kuis 5 Soal 🔄</button>
-          </div>
-          <div class="mascot-stage">
-            <div class="speech-bubble">${ucapanHasil}</div>
-            <div class="bunbyte-float">${renderBunbyteSVG(ekspresiHasil, 155)}</div>
-          </div>
-        `;
+        if (lulus) lencanaTerbuka[babAktif] = true;
+        simpanState(); renderAchievements(); updatePersonalisasi();
+        document.getElementById('quizContainer').innerHTML = `<div><h3 style="color:var(--accent-dark); margin-bottom:8px;">${lulus ? '🎉 Lencana Terbuka!' : '💪 Coba Lagi!'}</h3><p style="font-weight:700; margin-bottom:14px;">Skor ${babData.bab}: ${skorSementara}/5 (Nilai ${nilai})</p><button class="btn-accent" onclick="mulaiKuisBab(false)">Ulangi Kuis 🔄</button></div><div class="mascot-stage">${renderBunbyteSVG(lulus ? 'celebrate' : 'normal', 140)}</div>`;
         return;
       }
-
-      const soalObj = babData.kuis[indexSoal];
-      document.getElementById('quizCounter').textContent = `Soal ${indexSoal + 1} dari ${totalSoal}`;
-      document.getElementById('quizQuestionText').textContent = `${indexSoal + 1}. ${soalObj.tanya}`;
+      const soal = babData.kuis[indexSoal];
+      document.getElementById('quizCounter').textContent = `Soal ${indexSoal + 1} dari 5`;
+      document.getElementById('quizQuestionText').textContent = `${indexSoal + 1}. ${soal.tanya}`;
       document.getElementById('btnNextSoal').style.display = 'none';
-      document.getElementById('quizBubble').textContent = '"Let\'s explore the world of technology!"';
-      document.getElementById('quizMascotSlot').innerHTML = renderBunbyteSVG('normal', 145);
-
-      const optsEl = document.getElementById('quizOptions');
-      optsEl.innerHTML = '';
-      soalObj.opsi.forEach((teks, i) => {
+      document.getElementById('quizMascotSlot').innerHTML = renderBunbyteSVG('normal', 135);
+      const opts = document.getElementById('quizOptions');
+      opts.innerHTML = '';
+      soal.opsi.forEach((teks, i) => {
         const btn = document.createElement('button');
         btn.className = 'opt-btn';
         btn.textContent = teks;
-        btn.onclick = () => pilihOpsiKuis(btn, i, soalObj.benar);
-        optsEl.appendChild(btn);
+        btn.onclick = () => {
+          if (sudahMenjawab) return;
+          sudahMenjawab = true;
+          if (i === soal.benar) { btn.classList.add('correct'); skorSementara++; }
+          else { btn.classList.add('wrong'); opts.children[soal.benar].classList.add('correct'); }
+          document.getElementById('btnNextSoal').style.display = 'inline-block';
+        };
+        opts.appendChild(btn);
       });
     }
 
-    function pilihOpsiKuis(btn, idxPilih, idxBenar) {
-      if (sudahMenjawab) return;
-      sudahMenjawab = true;
-
-      const semuaBtn = document.querySelectorAll('.opt-btn');
-      if (idxPilih === idxBenar) {
-        btn.classList.add('correct');
-        skorSementara++;
-        document.getElementById('quizBubble').textContent = '"Yay! Jawaban kamu benar!"';
-        document.getElementById('quizMascotSlot').innerHTML = renderBunbyteSVG('happy', 145);
-      } else {
-        btn.classList.add('wrong');
-        semuaBtn[idxBenar].classList.add('correct');
-        document.getElementById('quizBubble').textContent = '"Ups! Jangan menyerah, coba lagi ya!"';
-        document.getElementById('quizMascotSlot').innerHTML = renderBunbyteSVG('oops', 145);
-      }
-      document.getElementById('btnNextSoal').style.display = 'inline-block';
-    }
-
-    function lanjutSoal() {
-      indexSoal++;
-      tampilkanSoal();
-    }
+    function lanjutSoal() { indexSoal++; tampilkanSoal(); }
 
     function renderAchievements() {
       const daftarBadge = [
-        { icon: "🌐", title: "Penjelajah Jaringan", desc: "Nilai kuis Materi 1 ≥ 80" },
-        { icon: "🖥️", title: "Ahli Hardware", desc: "Nilai kuis Materi 2 ≥ 80" },
-        { icon: "🔌", title: "Master Kabel LAN", desc: "Nilai kuis Materi 3 ≥ 80" },
-        { icon: "📡", title: "Navigator OSI", desc: "Nilai kuis Materi 4 ≥ 80" },
-        { icon: "🔢", title: "Jago Subnetting", desc: "Nilai kuis Materi 5 ≥ 80" },
-        { icon: "🧩", title: "Penebak Komponen", desc: "Skor ≥ 3 di Game Tebak Gambar" },
-        { icon: "🥞", title: "Chef OSI Pancake", desc: "Selesaikan susunan 7 OSI Pancake" }
+        { icon: "🌐", title: "Penjelajah Jaringan", desc: "Nilai Materi 1 ≥ 80" },
+        { icon: "🖥️", title: "Ahli Hardware", desc: "Nilai Materi 2 ≥ 80" },
+        { icon: "🔌", title: "Master Kabel LAN", desc: "Nilai Materi 3 ≥ 80" },
+        { icon: "📡", title: "Navigator OSI", desc: "Nilai Materi 4 ≥ 80" },
+        { icon: "🔢", title: "Jago Subnetting", desc: "Nilai Materi 5 ≥ 80" },
+        { icon: "🧩", title: "Penebak Komponen", desc: "Skor ≥ 3 Tebak Gambar" },
+        { icon: "🥞", title: "Chef OSI Pancake", desc: "7 Lapisan OSI selesai" }
       ];
-
       const grid = document.getElementById('badgesGrid');
       if (!grid) return;
       grid.innerHTML = '';
-      let jumlahTerbuka = 0;
-
-      daftarBadge.forEach((b, idx) => {
-        const aktif = lencanaTerbuka[idx];
-        if (aktif) jumlahTerbuka++;
-        const card = document.createElement('div');
-        card.className = 'badge-item' + (aktif ? ' unlocked' : '');
-        card.innerHTML = `
-          <div class="badge-icon">${aktif ? b.icon : '🔒'}</div>
-          <h3 style="font-size:1.02rem; margin-bottom:4px;">${b.title}</h3>
-          <p style="font-size:0.8rem; font-weight:500; color:var(--text-muted);">${b.desc}</p>
-        `;
-        grid.appendChild(card);
+      let terbuka = 0;
+      daftarBadge.forEach((b, i) => {
+        const aktif = lencanaTerbuka[i];
+        if (aktif) terbuka++;
+        grid.innerHTML += `<div class="badge-item ${aktif ? 'unlocked' : ''}"><div class="badge-icon">${aktif ? b.icon : '🔒'}</div><h3>${b.title}</h3><p style="font-size:0.8rem; color:var(--text-muted);">${b.desc}</p></div>`;
       });
-
-      const achieveMascot = document.getElementById('achieveMascotSlot');
-      const achieveSpeech = document.getElementById('achieveSpeech');
-      const namaPanggilan = currentUser ? ` ${currentUser.nama.split(' ')[0]}` : '';
-      if (jumlahTerbuka > 0) {
-        achieveMascot.innerHTML = renderBunbyteSVG('celebrate', 90);
-        achieveSpeech.textContent = `"Hebat${namaPanggilan}! Kamu sudah membuka ${jumlahTerbuka} dari ${daftarBadge.length} lencana di Learning Platform SMK Banjar Asri!"`;
-      } else {
-        achieveMascot.innerHTML = renderBunbyteSVG('normal', 90);
-        achieveSpeech.textContent = `"Hiii${namaPanggilan}! Siap belajar TKJ hari ini? Kerjakan kuis 5 soal dan game/praktik untuk membuka lencana!"`;
-      }
+      document.getElementById('achieveMascotSlot').innerHTML = renderBunbyteSVG(terbuka > 0 ? 'celebrate' : 'normal', 80);
+      document.getElementById('achieveSpeech').textContent = `"Kamu sudah membuka ${terbuka} dari 7 lencana!"`;
     }
 
     function tambahKomentar(e) {
       e.preventDefault();
       const nama = document.getElementById('komentarNama').value.trim();
-      const kelas = document.getElementById('komentarKelas').value.trim() || 'Pengunjung';
+      const kelas = document.getElementById('komentarKelas').value.trim() || 'TKJ';
       const isi = document.getElementById('komentarIsi').value.trim();
       if (!nama || !isi) return;
-
-      const jamMenit = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
-      komentarList.unshift({
-        id: Date.now(),
-        nama,
-        kelas,
-        isi,
-        waktu: `Baru saja • ${jamMenit}`
-      });
-
+      komentarList.unshift({ id: Date.now(), nama, kelas, isi, waktu: 'Baru saja' });
       document.getElementById('komentarIsi').value = '';
-      simpanState();
-      renderKomentar();
-    }
-
-    function hapusKomentar(id) {
-      komentarList = komentarList.filter(item => item.id !== id);
-      simpanState();
-      renderKomentar();
+      simpanState(); renderKomentar();
     }
 
     function renderKomentar() {
       const listEl = document.getElementById('commentList');
-      const query = (document.getElementById('cariKomentarInput').value || '').trim().toLowerCase();
+      const q = (document.getElementById('cariKomentarInput').value || '').trim().toLowerCase();
       if (!listEl) return;
-
-      const tersaring = komentarList.filter(item => {
-        if (!query) return true;
-        return `${item.nama} ${item.kelas} ${item.isi}`.toLowerCase().includes(query);
-      });
-
-      if (tersaring.length === 0) {
-        listEl.innerHTML = `<div class="materi-summary" style="text-align:center;">Belum ada komentar yang cocok. Yuk tulis komentar pertamamu!</div>`;
-        return;
-      }
-
-      listEl.innerHTML = tersaring.map(item => `
-        <div class="comment-card">
-          <div class="comment-meta">
-            <div>
-              <span class="comment-author">${escapeHtml(item.nama)}</span>
-              <span class="stat-chip" style="margin-left:6px; padding:2px 8px; font-size:0.68rem;">${escapeHtml(item.kelas)}</span>
-            </div>
-            <div style="display:flex; align-items:center; gap:8px;">
-              <span class="comment-time">${escapeHtml(item.waktu)}</span>
-              ${item.id !== 1 ? `<button class="btn-matcha" style="padding:2px 8px; font-size:0.72rem;" onclick="hapusKomentar(${item.id})">Hapus</button>` : ''}
-            </div>
-          </div>
-          <p class="comment-body">${escapeHtml(item.isi)}</p>
-        </div>
-      `).join('');
-    }
-
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+      const items = komentarList.filter(i => !q || `${i.nama} ${i.kelas} ${i.isi}`.toLowerCase().includes(q));
+      listEl.innerHTML = items.map(i => `<div class="comment-card"><div class="comment-meta"><span class="comment-author">${i.nama} (${i.kelas})</span><span class="comment-time">${i.waktu}</span></div><p>${i.isi}</p></div>`).join('');
     }
 
     function scrollKe(id, btn) {
-      if (btn) {
-        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-      }
+      if (btn) { document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); }
       const el = document.getElementById(id);
       if (el) el.scrollIntoView({ behavior: 'smooth' });
     }
 
-    function luncurkanKonfeti() {
-      const colors = currentGender === 'cowo'
-        ? ['#2F7CF6', '#0284C7', '#DBEAFE', '#FDE047']
-        : ['#FF6FA5', '#7FB37B', '#FFD1E3', '#FDE047'];
-      for (let i = 0; i < 36; i++) {
-        const c = document.createElement('div');
-        c.className = 'confetti';
-        c.style.left = Math.random() * 100 + 'vw';
-        c.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
-        c.style.animationDuration = (Math.random() * 1.5 + 1.8) + 's';
-        document.body.appendChild(c);
-        setTimeout(() => c.remove(), 3500);
-      }
-    }
-
     setGenderTheme(currentGender);
-    renderDaftarBab();
-    renderMateri();
-    renderAktivitasBab();
-    tampilkanSoal();
-    renderAchievements();
-    renderKomentar();
+    renderDaftarBab(); renderMateri(); renderAktivitasBab(); tampilkanSoal(); renderAchievements(); renderKomentar();
   </script>
 </body>
 </html>
