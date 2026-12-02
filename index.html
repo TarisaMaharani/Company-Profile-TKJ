@@ -7,6 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
   <style>
     :root {
@@ -648,10 +649,11 @@
         <div>
           <strong style="font-size:1rem; color:var(--accent-dark);" id="greetingText">Halo, Pengunjung TKJ!</strong>
           <p style="font-size:0.84rem; color:var(--text-muted); font-weight:600; margin-top:2px;" id="greetingSubtext">
-            Progres kuis, lencana, dan komentar tersimpan otomatis di browser ini.
+            Progres kuis, lencana, dan komentar tersimpan otomatis.
           </p>
         </div>
         <div class="personal-stats">
+          <span class="stat-chip" id="dbStatusChip">DB: Lokal</span>
           <span class="stat-chip" id="statBadges">Lencana: 0/7</span>
           <span class="stat-chip" id="statLastQuiz">Kuis Terakhir: -</span>
           <button class="btn-matcha" style="padding:6px 12px; font-size:0.8rem;" onclick="bukaHalamanLogin()">Halaman Login</button>
@@ -787,6 +789,19 @@
   </div>
 
   <script>
+    // === KONFIGURASI SUPABASE ===
+    const SUPABASE_URL = 'https://nxalewoncjcdherjwldw.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_4LQjExLwPV8IU8oKlcCnBw_SuYxUNm-';
+
+    const hasSupabaseConfig =
+      SUPABASE_URL.startsWith('https://') &&
+      !SUPABASE_URL.includes('GANTI_DENGAN') &&
+      !SUPABASE_ANON_KEY.includes('GANTI_DENGAN');
+
+    const sbClient = hasSupabaseConfig && window.supabase
+      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+      : null;
+
     const STORAGE_KEYS = {
       user: 'tkj_learn_user_v1',
       badges: 'tkj_learn_badges_v1',
@@ -803,12 +818,90 @@
       { id: 1, nama: 'BUNBYTE (Asisten TKJ)', kelas: 'XI TKJ 1', isi: 'Selamat datang di Learning Platform SMK Banjar Asri! Silakan eksplorasi 5 materi, simulasi kabel LAN Straight & Crossover, game, dan kuisnya.', waktu: 'Hari ini • 08.00' }
     ];
 
+    function setDbBadge(statusText) {
+      const el = document.getElementById('dbStatusChip');
+      if (el) el.textContent = statusText;
+    }
+
     function simpanState() {
       localStorage.setItem(STORAGE_KEYS.badges, JSON.stringify(lencanaTerbuka));
       localStorage.setItem(STORAGE_KEYS.comments, JSON.stringify(komentarList));
       if (currentUser) localStorage.setItem(STORAGE_KEYS.user, JSON.stringify(currentUser));
       else localStorage.removeItem(STORAGE_KEYS.user);
       if (lastQuizInfo) localStorage.setItem(STORAGE_KEYS.lastQuiz, JSON.stringify(lastQuizInfo));
+    }
+
+    async function sinkronkanProgresKeSupabase() {
+      if (!sbClient || !currentUser || !currentUser.nama || !currentUser.kelas) return;
+      try {
+        const { error } = await sbClient
+          .from('tkj_progres')
+          .upsert({
+            nama: currentUser.nama.trim(),
+            kelas: currentUser.kelas.trim(),
+            badges: lencanaTerbuka,
+            last_quiz: lastQuizInfo,
+            updated_at: new Date().toISOString()
+          }, { onConflict: 'nama,kelas' });
+
+        if (!error) setDbBadge('DB: Supabase Connected');
+      } catch (_) {
+        setDbBadge('DB: Lokal Fallback');
+      }
+    }
+
+    async function muatProgresDanKomentarDariSupabase() {
+      if (!sbClient) {
+        setDbBadge('DB: Lokal');
+        return;
+      }
+
+      try {
+        setDbBadge('DB: Syncing...');
+
+        const { data: rowsKomen, error: errKomen } = await sbClient
+          .from('tkj_komentar')
+          .select('id, nama, kelas, isi, waktu')
+          .order('id', { ascending: false })
+          .limit(50);
+
+        if (!errKomen && Array.isArray(rowsKomen)) {
+          if (rowsKomen.length > 0) {
+            komentarList = rowsKomen;
+          } else {
+            await sbClient.from('tkj_komentar').upsert(komentarList, { onConflict: 'id' });
+          }
+          localStorage.setItem(STORAGE_KEYS.comments, JSON.stringify(komentarList));
+          renderKomentar();
+        }
+
+        if (currentUser && currentUser.nama && currentUser.kelas) {
+          const { data: rowProg, error: errProg } = await sbClient
+            .from('tkj_progres')
+            .select('badges, last_quiz')
+            .eq('nama', currentUser.nama.trim())
+            .eq('kelas', currentUser.kelas.trim())
+            .maybeSingle();
+
+          if (!errProg && rowProg) {
+            if (Array.isArray(rowProg.badges) && rowProg.badges.length === 7) {
+              lencanaTerbuka = rowProg.badges.map(Boolean);
+            }
+            if (rowProg.last_quiz) {
+              lastQuizInfo = rowProg.last_quiz;
+            }
+            simpanState();
+            updatePersonalisasi();
+            renderAchievements();
+          } else if (!errProg) {
+            await sinkronkanProgresKeSupabase();
+          }
+        }
+
+        setDbBadge('DB: Supabase Connected');
+      } catch (_) {
+        setDbBadge('DB: Lokal Fallback');
+      }
     }
 
     function bukaHalamanLogin() {
@@ -821,28 +914,29 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function masukKeAplikasi() {
+    async function masukKeAplikasi() {
       document.getElementById('loginGate').classList.add('hidden');
       document.getElementById('appShell').classList.remove('locked');
       updatePersonalisasi();
       refreshAllMascots();
       renderKomentar();
+      await muatProgresDanKomentarDariSupabase();
     }
 
-    function prosesLoginAwal(e) {
+    async function prosesLoginAwal(e) {
       e.preventDefault();
       const nama = document.getElementById('gateNamaInput').value.trim();
       const kelas = document.getElementById('gateKelasInput').value.trim();
       if (!nama || !kelas) return;
       currentUser = { nama, kelas };
       simpanState();
-      masukKeAplikasi();
+      await masukKeAplikasi();
     }
 
-    function masukSebagaiTamu() {
+    async function masukSebagaiTamu() {
       currentUser = { nama: 'Siswa TKJ', kelas: 'XI TKJ 1' };
       simpanState();
-      masukKeAplikasi();
+      await masukKeAplikasi();
     }
 
     function setGenderTheme(gender) {
@@ -1246,7 +1340,11 @@
         progEl.textContent = 'Game Selesai';
         optsArea.innerHTML = `<p style="font-weight:700; margin-bottom:10px;">Skor Tebak Komponen kamu: ${tebakSkor} / ${komponenData.length}</p>`;
         fbEl.innerHTML = `<button class="btn-accent" onclick="mulaiGameTebakKomponen()">Main Lagi 🔄</button>`;
-        if (tebakSkor >= 3) { lencanaTerbuka[5] = true; simpanState(); renderAchievements(); updatePersonalisasi(); }
+        if (tebakSkor >= 3) {
+          lencanaTerbuka[5] = true;
+          simpanState(); renderAchievements(); updatePersonalisasi();
+          sinkronkanProgresKeSupabase();
+        }
         return;
       }
       const target = komponenData[tebakIdx];
@@ -1448,7 +1546,9 @@
             if (tumpukanPancake.length === urutanOsiBenar.length) {
               status.style.color = '#166534';
               status.textContent = '🎉 Yummy! 7 lapisan OSI Pancake tersusun sempurna dari bawah ke atas!';
-              lencanaTerbuka[6] = true; simpanState(); renderAchievements(); updatePersonalisasi();
+              lencanaTerbuka[6] = true;
+              simpanState(); renderAchievements(); updatePersonalisasi();
+              sinkronkanProgresKeSupabase();
             } else {
               status.style.color = '#166534';
               status.textContent = `✅ Pas! Lanjut ke lapisan berikutnya (${tumpukanPancake.length + 1}/7)...`;
@@ -1482,6 +1582,7 @@
         lastQuizInfo = { bab: babData.bab, nilai };
         if (lulus) lencanaTerbuka[babAktif] = true;
         simpanState(); renderAchievements(); updatePersonalisasi();
+        sinkronkanProgresKeSupabase();
         document.getElementById('quizContainer').innerHTML = `<div><h3 style="font-size:1.5rem; color:var(--accent-dark); margin-bottom:10px;">${lulus ? '🎉 Keren! Lencana Materi Terbuka!' : '💪 Yuk Coba Lagi!'}</h3><p style="font-size:1.04rem; font-weight:700; margin-bottom:8px;">Skor ${babData.bab}: ${skorSementara} dari ${totalSoalOr5()} Benar (Nilai: ${nilai})</p><p style="color:var(--text-muted); font-weight:500; margin-bottom:18px;">${lulus ? 'Lencana prestasi untuk materi ini sudah terbuka di bagian Achievement!' : 'Baca ulang ringkasan materi & tips BUNBYTE lalu ulangi kuis 5 soal ini.'}</p><button class="btn-accent" onclick="mulaiKuisBab(false)">Ulangi Kuis 5 Soal 🔄</button></div><div class="mascot-stage"><div class="speech-bubble">${lulus ? '"Hebat! Nilai kuis kamu mantap!"' : '"Ups! Jangan menyerah, coba lagi ya!"'}</div><div class="bunbyte-float">${renderBunbyteSVG(lulus ? 'celebrate' : 'oops', 155)}</div></div>`;
         return;
       }
@@ -1543,21 +1644,37 @@
         : `"Hiii! Siap belajar TKJ hari ini? Kerjakan kuis 5 soal dan game/praktik untuk membuka lencana!"`;
     }
 
-    function tambahKomentar(e) {
+    async function tambahKomentar(e) {
       e.preventDefault();
       const nama = document.getElementById('komentarNama').value.trim();
       const kelas = document.getElementById('komentarKelas').value.trim() || 'Pengunjung';
       const isi = document.getElementById('komentarIsi').value.trim();
       if (!nama || !isi) return;
       const jamMenit = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
-      komentarList.unshift({ id: Date.now(), nama, kelas, isi, waktu: `Baru saja • ${jamMenit}` });
+      const itemBaru = { id: Date.now(), nama, kelas, isi, waktu: `Baru saja • ${jamMenit}` };
+      komentarList.unshift(itemBaru);
       document.getElementById('komentarIsi').value = '';
       simpanState(); renderKomentar();
+
+      if (sbClient) {
+        try {
+          const { error } = await sbClient.from('tkj_komentar').insert(itemBaru);
+          if (!error) setDbBadge('DB: Supabase Connected');
+        } catch (_) {
+          setDbBadge('DB: Lokal Fallback');
+        }
+      }
     }
 
-    function hapusKomentar(id) {
+    async function hapusKomentar(id) {
       komentarList = komentarList.filter(item => item.id !== id);
       simpanState(); renderKomentar();
+
+      if (sbClient) {
+        try {
+          await sbClient.from('tkj_komentar').delete().eq('id', id);
+        } catch (_) {}
+      }
     }
 
     function renderKomentar() {
@@ -1588,6 +1705,7 @@
 
     setGenderTheme(currentGender);
     renderDaftarBab(); renderMateri(); renderAktivitasBab(); tampilkanSoal(); renderAchievements(); renderKomentar();
+    muatProgresDanKomentarDariSupabase();
   </script>
 </body>
 </html>
